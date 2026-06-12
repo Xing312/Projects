@@ -1,0 +1,36 @@
+# Portfolio — ML & Data Engineering Projects
+
+Three graduate-level group projects spanning big data analytics, computer vision, and applied generative AI.
+
+---
+
+## Projects
+
+### [Reddit AI Discourse Analysis](./reddit-ai-discourse-analysis/)
+
+Large-scale NLP and ML analysis of 11M Reddit posts across 100+ AI-focused subreddits (2023–2024).
+
+- **Stack:** Apache Spark (AWS EC2), S3, PySpark MLlib, VADER, LDA, Quarto
+- **Highlights:** Distributed EDA on a 446 GB dataset; sentiment polarization analysis; K-means user clustering (6 archetypes); Random Forest engagement prediction
+
+---
+
+### [Real-Time Sign Language Detection](./sign-language-detection/)
+
+Two-stage CV pipeline for live ASL recognition (A–Y) via webcam.
+
+- **Stack:** YOLOv8, ResNet101, PyTorch, OpenCV, Streamlit
+- **Highlights:** YOLOv8 hand detector → ResNet101 classifier running end-to-end in a Streamlit app at webcam frame rate
+
+---
+
+### [Obsidian AI Tutor](./obsidian-ai-tutor/)
+
+Multi-agent study system that turns a learner's own notes into adaptive practice sessions inside Obsidian.
+
+- **Stack:** FastAPI, TypeScript (Obsidian plugin), OpenAI / Anthropic / Groq APIs, Pytest
+- **Highlights:** Agent pipeline builds a concept dependency graph, generates problems top-down by prerequisite depth, grades answers per-concept (not scalar), and tracks Elo-style mastery to promote mastered concepts to integration problems
+
+---
+
+*All projects completed as part of Georgetown DSAN graduate coursework.*

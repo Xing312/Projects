@@ -1,0 +1,366 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Project Title",
+    "section": "",
+    "text": "Sean Morris\nXiaolong Zhou\nYubo Xing\nMengjia Wei"
+  },
+  {
+    "objectID": "index.html#team-members",
+    "href": "index.html#team-members",
+    "title": "Project Title",
+    "section": "",
+    "text": "Sean Morris\nXiaolong Zhou\nYubo Xing\nMengjia Wei"
+  },
+  {
+    "objectID": "index.html#project-overview",
+    "href": "index.html#project-overview",
+    "title": "Project Title",
+    "section": "Project Overview",
+    "text": "Project Overview\nHigh-Level Problem Statement:\nAI-related discussions on Reddit have grown rapidly, but engagement, sentiment, and topic dynamics vary widely across subreddits, post types, and user communities. The goal of this project is to understand how people engage with AI content, identify what drives popularity, analyze sentiment and discourse patterns, and build predictive or clustering models to uncover deeper behavioral insights. By combining Exploratory Data Analysis (EDA), Natural Language Processing (NLP), and Machine Learning (ML), the project seeks to answer:\n\nWhich AI communities receive the most engagement, and why?\nWhat content characteristics (timing, links, text length, comment activity) influence popularity?\nHow do sentiment and discussion themes vary across subreddits and over time?\nWhat user clusters or content patterns dominate the AI discourse ecosystem?\nCan we predict high-engagement content?\n\nOverall, this project provides a data-driven understanding of the evolving public conversation around AI.\n\nDataset\n\nSource: Reddit Comments and Submissions\nTime Period: 2023 - 2024\nSubreddits: [ “datascience”, “DataScience”, “deeplearning”, “DeepLearning”, “MachineLearning”, “machinelearning”, “artificial”, “ArtificialIntelligence”,‘artificialintelligence’, “ChatGPT”, “chatgpt”, “OpenAI”, “openai”, “generativeAI”, “generativeai”, “gemini”, “GoogleGeminiAI”, “GoogleGemini”, “AIArt”, “AIModeling”, “AI_Agents”, “aipromptprogramming”, “learnmachinelearning”, “Anthropic”, ‘ai’, ‘AI’, “mlscaling”, “AINewsAndTrends”, ‘ml’, ‘ML’, ‘MLQuestions’, ‘mlpapers’, ‘DeepLearningPapers’, ‘DataEngineering’, “LLM”, “LocalLLaMA”, “LocalLLM”, “Prompt”, “PromptEngineering”, “AItools”, “Futurology”, “AGI”, “AIEthics”, “MLOps”, “AIProgramming”, “programming”, “NeuralNetworks”, “BayesianStatistics”, “reinforcementlearning”, “robottaxi”, “SelfDrivingCars”, “robotics”, “Drone”, “robots”, “technology”, “StableDiffusion”, “Midjourney”, “ImageGenerators”, “LLMDevs”, “NovelAI”, “AutoGenAI”, “Claude”, “AIEducation”, “AIMusic”, “AIVideo”, “AIWriting”, “AIinFinance”, “PromptCraft”, “AIInfra”, “AIEthicsTal”, “FutureTech”, “HumansAndAI”, “Artificial”, “aiprogramming”, “waymo”, “ImagenAI”, “antiai”,“CharacterAI”, “agi”, “aiwars”, “Computervision”, “ComputerVision”, “ComputerVisionML”, “MachineVision”, “Autoencoders”, “DeepFakesSFW”, “AIProductManagers”, “MachineLearningMemes”, “DeepRL”, “analytics”, “AI_Made_This”, “LanguageTechnology”, “NeuralArchitectureSearch”, “RepresentationLearning”, “AITech”, “GenerativeArt”, “OpenSourceAI”, “AI_Research”, “AIDiscussion”, “GPT3”, “ChatGPTCoding”, “ChatGPTPromptGenius”, “NeuralNetworkArt”, “AIforScience”, “AI_Community”, “AI_Design”, “AIProductivity”, “AIToolsAndTips”, “AIStartups”, “AIEthicsAndPolicy”, “AI_Artists”, “GenAIApps”, “CarAI”, ‘aigamedev’, “edtech”, “AIillustration”, “ADAS”, “UrbanAutonomy” , “ollama”, “Perplexity_ai”, “AIinHealthcare”, “AIEngineering”, “PyTorch”, “TensorFlow”, “AutonomousVehicles”, “AVDatasets”, “AIResearchPapers”, “deepmind”, “LangChain”, “HuggingFace”, “AutoGPT”, “PromptBattles”, “AI_News”, “GenerativeAIArt”, “AI_Debate”, “OpenAI_Developers”,]\nScale: [Total rows - 11M]\nSize: [Total 1.762 GB]\n\n\n\nBusiness Questions\nWe address 10 business questions spanning three analytical approaches:\nExploratory Data Analysis (EDA):\n\nHow Do Engagement Metrics Vary Among the Top 15 Most-Commented AI-Focused Subreddits?\nwhat are the key factors that influence the popularity of AI-related Reddit posts?\nHow does timing affect engagement&Score of AI-related posts?\n\nNatural Language Processing (NLP):\n\nWhat are top words and terms appeared in the top AI subreddits posts 2023-2024?\nWhich subreddits in our AI-related corpus exhibit the most positive vs. most negative average sentiment?\nHow does average sentiment evolve over time for the most active subreddits?\nWhich AI discussion topics exhibit the highest sentiment polarization?\nHow is comment length related to sentiment in AI discussions?\n\nMachine Learning (ML):\n\nHow do distinct thematic clusters of Reddit users shape the overall sentiment landscape toward Artificial Intelligence (AI)? – Where public concerns or enthusiasm are most concentrated.\nCan we predict which comments will receive high engagement?"
+  },
+  {
+    "objectID": "index.html#methodology",
+    "href": "index.html#methodology",
+    "title": "Project Title",
+    "section": "Methodology",
+    "text": "Methodology\n\nData Processing Infrastructure\n\nPlatform: Apache Spark cluster on AWS EC2\nProcessing: Distributed computing with PySpark\nStorage: Amazon S3 for data lake architecture\nScale: Processing hundreds of millions of rows\n\n\n\nAnalysis Pipeline\n\nData Acquisition & Filtering (Milestone 0)\n\nCopy full Reddit dataset from source bucket\nFilter to subreddits of interest\nGenerate dataset statistics\n\nExploratory Data Analysis (Milestone 1) → EDA Page\n\nStatistical analysis\nTemporal patterns\nCommunity comparisons\n\nNatural Language Processing (Milestone 2) → NLP Page\n\nSentiment analysis\nTopic modeling\nText mining\n\nMachine Learning (Milestone 3) → ML Page\n\nFeature engineering\nModel training and evaluation\nPrediction and classification\n\nFinal Analysis (Milestone 4) → Conclusion\n\nSynthesis of findings\nBusiness recommendations"
+  },
+  {
+    "objectID": "index.html#key-findings-preview",
+    "href": "index.html#key-findings-preview",
+    "title": "Project Title",
+    "section": "Key Findings Preview",
+    "text": "Key Findings Preview\n\nMajor Insights\n1. Finding 1 - from EDA:\n\nTop communities: r/technology, r/CharacterAI, and r/ChatGPT lead in activity; r/programming shows unusually high positive engagement.\nDrivers of popularity: Posts with URLs receive ~2× higher scores; comment count strongly correlates with score; text length does not matter.\nTiming effects: Best engagement occurs Tue–Fri, 11:00–14:00 UTC; lowest activity is 00:00–06:00 UTC.\nTrends: Engagement climbs steadily into 2024, peaking around May.\n\n2. Finding 2 - from NLP - Dominant themes: Generative AI (ChatGPT, models, prompts) dominates discussion across AI subreddits. - Sentiment pattern: Comments are moderately polarized (peaks around +0.55 and –0.5) with few extreme opinions. - Community differences: Consumer-facing subreddits are most positive; safety/AGI and self-driving communities lean negative. - Polarizing topics: AI + geopolitics and company-related discussions show highest sentiment divergence. - Comment length: Short comments show volatile sentiment; longer comments are neutral and steady.\n3. Finding 3 - from ML - Clustering: Six user conversation clusters emerge—practical users, technical analysis, societal concerns, enthusiasts, product frustrations, and creative users. - Sentiment segments: Positive sentiment clusters around practical/creative use; negative sentiment clusters around ethics and product issues. - Engagement prediction: Random Forest shows high accuracy but low AUC (0.59) due to class imbalance; the model primarily predicts the majority class. - Next steps: Rebalance classes and add metadata (subreddit, timing, user features) to improve predictive performance.\n\n\nBusiness Impact\nThis analysis reveals what drives engagement, sentiment, and user behavior in AI discussions on Reddit. It helps identify the most influential communities, the content types that gain traction (e.g., links, active discussion), and the timing that maximizes visibility. Sentiment and clustering results highlight where enthusiasm, skepticism, and product frustrations are concentrated—useful for tailoring messaging, improving product features, and monitoring public perception. Overall, the insights support better community targeting, reputation management, and data-informed product decisions."
+  },
+  {
+    "objectID": "index.html#navigation",
+    "href": "index.html#navigation",
+    "title": "Project Title",
+    "section": "Navigation",
+    "text": "Navigation\nUse the navigation bar above to explore:\n\nEDA: Exploratory data analysis with statistical insights and temporal patterns\nNLP: Natural language processing analysis including sentiment and topics\nML: Machine learning models and predictions\nConclusion: Summary of findings and recommendations"
+  },
+  {
+    "objectID": "index.html#repository",
+    "href": "index.html#repository",
+    "title": "Project Title",
+    "section": "Repository",
+    "text": "Repository\n\nGitHub: https://github.com/gu-dsan6000/fall-2025-project-team12\nDocumentation: All code, data outputs, and analysis documentation available in repository\n\n\nLast updated: [Date]"
+  },
+  {
+    "objectID": "conclusion.html",
+    "href": "conclusion.html",
+    "title": "Conclusion and Recommendations",
+    "section": "",
+    "text": "Milestone 4 Deliverable\n\n\n\nThis page is populated during Milestone 4 (Week 8) - Final Submission."
+  },
+  {
+    "objectID": "conclusion.html#executive-summary",
+    "href": "conclusion.html#executive-summary",
+    "title": "Conclusion and Recommendations",
+    "section": "Executive Summary",
+    "text": "Executive Summary\n[High-level summary of the entire project and key findings]"
+  },
+  {
+    "objectID": "conclusion.html#answers-to-all-10-business-questions",
+    "href": "conclusion.html#answers-to-all-10-business-questions",
+    "title": "Conclusion and Recommendations",
+    "section": "Answers to All 10 Business Questions",
+    "text": "Answers to All 10 Business Questions\n\nEDA Questions\n\n[Question 1]: [Answer with key findings]\n[Question 2]: [Answer with key findings]\n[Question 3]: [Answer with key findings]\n[Question 4]: [Answer with key findings]\n\n\n\nNLP Questions\n\n[Question 5]: [Answer with key findings]\n[Question 6]: [Answer with key findings]\n[Question 7]: [Answer with key findings]\n\n\n\nML Questions\n\n[Question 8]: [Answer with key findings]\n[Question 9]: [Answer with key findings]\n[Question 10]: [Answer with key findings]"
+  },
+  {
+    "objectID": "conclusion.html#major-findings",
+    "href": "conclusion.html#major-findings",
+    "title": "Conclusion and Recommendations",
+    "section": "Major Findings",
+    "text": "Major Findings\n\nKey Insight 1: [Title]\n[Description of major finding from EDA]\nBusiness Impact: [How this finding matters]\n\n\nKey Insight 2: [Title]\n[Description of major finding from NLP]\nBusiness Impact: [How this finding matters]\n\n\nKey Insight 3: [Title]\n[Description of major finding from ML]\nBusiness Impact: [How this finding matters]"
+  },
+  {
+    "objectID": "conclusion.html#addressing-the-high-level-problem",
+    "href": "conclusion.html#addressing-the-high-level-problem",
+    "title": "Conclusion and Recommendations",
+    "section": "Addressing the High-Level Problem",
+    "text": "Addressing the High-Level Problem\nOriginal Problem Statement:\n[Restate your high-level problem from index.qmd]\nHow Our Analysis Addresses It:\n[Comprehensive discussion of how your 10 questions and findings collectively address the overarching problem]"
+  },
+  {
+    "objectID": "conclusion.html#business-recommendations",
+    "href": "conclusion.html#business-recommendations",
+    "title": "Conclusion and Recommendations",
+    "section": "Business Recommendations",
+    "text": "Business Recommendations\n\nRecommendation 1: [Title]\nBased on: [Which findings]\nAction: [Specific recommendation]\nExpected Impact: [What will change]\n\n\nRecommendation 2: [Title]\nBased on: [Which findings]\nAction: [Specific recommendation]\nExpected Impact: [What will change]\n\n\nRecommendation 3: [Title]\nBased on: [Which findings]\nAction: [Specific recommendation]\nExpected Impact: [What will change]"
+  },
+  {
+    "objectID": "conclusion.html#limitations-and-future-work",
+    "href": "conclusion.html#limitations-and-future-work",
+    "title": "Conclusion and Recommendations",
+    "section": "Limitations and Future Work",
+    "text": "Limitations and Future Work\n\nLimitations\n\n[Limitation 1 and mitigation]\n[Limitation 2 and mitigation]\n[Limitation 3 and mitigation]\n\n\n\nFuture Work\n\n[Future analysis 1]\n[Future analysis 2]\n[Future analysis 3]"
+  },
+  {
+    "objectID": "conclusion.html#technical-achievements",
+    "href": "conclusion.html#technical-achievements",
+    "title": "Conclusion and Recommendations",
+    "section": "Technical Achievements",
+    "text": "Technical Achievements\n\nBig Data Processing\n\nProcessed [X million] rows of Reddit data\nUtilized Apache Spark cluster for distributed computing\nAchieved [performance metrics]\n\n\n\nAnalytical Breadth\n\nEDA: [Summary of techniques used]\nNLP: [Summary of techniques used]\nML: [Summary of models and results]"
+  },
+  {
+    "objectID": "conclusion.html#lessons-learned",
+    "href": "conclusion.html#lessons-learned",
+    "title": "Conclusion and Recommendations",
+    "section": "Lessons Learned",
+    "text": "Lessons Learned\n\nTechnical Lessons\n\n[Lesson about Spark/big data processing]\n[Lesson about NLP at scale]\n[Lesson about ML pipeline]\n\n\n\nDomain Lessons\n\n[Insight about Reddit communities]\n[Insight about social media analysis]\n[Insight about your specific domain]"
+  },
+  {
+    "objectID": "conclusion.html#final-thoughts",
+    "href": "conclusion.html#final-thoughts",
+    "title": "Conclusion and Recommendations",
+    "section": "Final Thoughts",
+    "text": "Final Thoughts\n[Concluding paragraph tying everything together and reflecting on the project journey]"
+  },
+  {
+    "objectID": "conclusion.html#acknowledgments",
+    "href": "conclusion.html#acknowledgments",
+    "title": "Conclusion and Recommendations",
+    "section": "Acknowledgments",
+    "text": "Acknowledgments\n\nTeam Members: [List all contributors]\nCourse: DSAN 6000 Big Data Analytics\nTools: Apache Spark, PySpark, Quarto\nData Source: Reddit via Pushshift archives"
+  },
+  {
+    "objectID": "nlp.html",
+    "href": "nlp.html",
+    "title": "Natural Language Processing",
+    "section": "",
+    "text": "This page presents NLP analysis addressing [3-4] NLP business questions through sentiment analysis, topic modeling, and text mining."
+  },
+  {
+    "objectID": "nlp.html#overview",
+    "href": "nlp.html#overview",
+    "title": "Natural Language Processing",
+    "section": "",
+    "text": "This page presents NLP analysis addressing [3-4] NLP business questions through sentiment analysis, topic modeling, and text mining."
+  },
+  {
+    "objectID": "nlp.html#business-question-1-your-nlp-question",
+    "href": "nlp.html#business-question-1-your-nlp-question",
+    "title": "Natural Language Processing",
+    "section": "Business Question 1: [Your NLP Question]",
+    "text": "Business Question 1: [Your NLP Question]\nQuestion: [Full question text]\n\nFindings\n[Visualization placeholder]\nKey Insights:\n\n[Insight 1]\n[Insight 2]"
+  },
+  {
+    "objectID": "nlp.html#sentiment-analysis",
+    "href": "nlp.html#sentiment-analysis",
+    "title": "Natural Language Processing",
+    "section": "Sentiment Analysis",
+    "text": "Sentiment Analysis\n\nOverall Sentiment Distribution\nTBD - [Description and visualization]"
+  },
+  {
+    "objectID": "nlp.html#topic-modeling",
+    "href": "nlp.html#topic-modeling",
+    "title": "Natural Language Processing",
+    "section": "Topic Modeling",
+    "text": "Topic Modeling\n\nDiscovered Topics\nTopic 1: [Topic Name]\n\nKeywords: [keywords]\n\nTopic 2: [Topic Name]\n\nKeywords: [keywords]"
+  },
+  {
+    "objectID": "nlp.html#summary",
+    "href": "nlp.html#summary",
+    "title": "Natural Language Processing",
+    "section": "Summary",
+    "text": "Summary\n\nAnswers to NLP Business Questions\n\n[Insight 1]:\n\nPositive sentiment peaks in consumer-facing AI tools (ChatGPT, CharacterAI), while AGI and high-risk domains show more negativity. Users respond favorably when AI provides clear personal value and critically when impacts are uncertain or high-stakes.\n\n[Insight 2]:\n\nSentiment trends vary by community: highly active subreddits like ChatGPTCoding show strong positive sentiment with noticeable month-to-month swings, while others like CharacterAI remain low-positive and stable. Some communities, such as LangChain, show a gradual upward trend over time. This indicates that user sentiment is dynamic and influenced by ongoing events, updates, and engagement within each subreddit, not just by static perceptions.\n\n[Insight 3]:\n\nShort comments carry extreme sentiment, while longer comments are steadier and slightly positive. Meaningful insights come from longer posts; short ones mostly reflect quick, emotional reactions.\n\n\n\n\n\n\nTip\n\n\n\nAll NLP code is in code/nlp/ directory."
+  },
+  {
+    "objectID": "ml.html",
+    "href": "ml.html",
+    "title": "Machine Learning",
+    "section": "",
+    "text": "This page presents machine learning models addressing [2-3] ML business questions through classification, regression, or clustering."
+  },
+  {
+    "objectID": "ml.html#overview",
+    "href": "ml.html#overview",
+    "title": "Machine Learning",
+    "section": "",
+    "text": "This page presents machine learning models addressing [2-3] ML business questions through classification, regression, or clustering."
+  },
+  {
+    "objectID": "ml.html#business-question-1-your-ml-question",
+    "href": "ml.html#business-question-1-your-ml-question",
+    "title": "Machine Learning",
+    "section": "Business Question 1: [Your ML Question]",
+    "text": "Business Question 1: [Your ML Question]\nQuestion: [Full question text]\n\nProblem Formulation\n\nTask Type: [Classification / Regression / Clustering]\nTarget Variable: [What you’re predicting]\nEvaluation Metric: [Primary metric]\n\n\n\nFeature Engineering\nFeatures Used:\n\n[Feature category 1]\n[Feature category 2]\n[Feature category 3]\n\n\n\nModel Performance\n[Visualization: ROC curve, confusion matrix, etc.]\nResults:\n\nAccuracy: [value]\nPrecision: [value]\nRecall: [value]\nF1 Score: [value]"
+  },
+  {
+    "objectID": "ml.html#feature-importance",
+    "href": "ml.html#feature-importance",
+    "title": "Machine Learning",
+    "section": "Feature Importance",
+    "text": "Feature Importance\n\nTop 10 Most Important Features\n[Visualization and table]"
+  },
+  {
+    "objectID": "ml.html#model-comparison",
+    "href": "ml.html#model-comparison",
+    "title": "Machine Learning",
+    "section": "Model Comparison",
+    "text": "Model Comparison\n[Table comparing different models tried]"
+  },
+  {
+    "objectID": "ml.html#summary",
+    "href": "ml.html#summary",
+    "title": "Machine Learning",
+    "section": "Summary",
+    "text": "Summary\n\nAnswers to ML Business Questions\n\n[Question 1]: [Answer]\n[Question 2]: [Answer]\n\n\n\nBusiness Implications\n[How models can be applied in practice]\n\n\n\n\n\n\n\nTip\n\n\n\nAll ML code is in code/ml/ directory. Models saved in code/ml/models/."
+  },
+  {
+    "objectID": "eda.html",
+    "href": "eda.html",
+    "title": "Exploratory Data Analysis",
+    "section": "",
+    "text": "This page presents exploratory data analysis of our Reddit dataset, addressing 3 EDA business questions through statistical analysis, temporal patterns, and visualizations."
+  },
+  {
+    "objectID": "eda.html#overview",
+    "href": "eda.html#overview",
+    "title": "Exploratory Data Analysis",
+    "section": "",
+    "text": "This page presents exploratory data analysis of our Reddit dataset, addressing 3 EDA business questions through statistical analysis, temporal patterns, and visualizations."
+  },
+  {
+    "objectID": "eda.html#data-overview",
+    "href": "eda.html#data-overview",
+    "title": "Exploratory Data Analysis",
+    "section": "Data Overview",
+    "text": "Data Overview\n\nDataset Summary\nsummary of comments data\n\n\n+--------------+---------------+-------------+-----------------------+-------------------+-------------------+-------------------+\n| num_comments | num_subredits | num_authors | mean_controversiality |    mean_score     | max_creation_date | min_creation_date |\n+--------------+---------------+-------------+-----------------------+-------------------+-------------------+-------------------+\n|   10850959   |      60       |   1191922   |  0.0244902777717619   | 7.125599497703383 |    2024-07-31     |    2023-06-01     |\n+--------------+---------------+-------------+-----------------------+-------------------+-------------------+-------------------+\n\n\nsummary of submissions data\n\n\n+-----------------+---------------+-------------+-------------------+-------------------+\n| num_submissions | num_subredits | num_authors | max_creation_date | min_creation_date |\n+-----------------+---------------+-------------+-------------------+-------------------+\n|     840628      |      58       |   305290    |    2024-07-31     |    2023-06-01     |\n+-----------------+---------------+-------------+-------------------+-------------------+\n\n\nKey Statistics:\n\nTotal Comments: 10,850,959\nTotal Submissions: 840,628\nDate Range: 06-01-2023 to 07-31-2024\nNumber of Subreddits: 62"
+  },
+  {
+    "objectID": "eda.html#business-question-1-your-eda-question",
+    "href": "eda.html#business-question-1-your-eda-question",
+    "title": "Exploratory Data Analysis",
+    "section": "Business Question 1: [Your EDA Question]",
+    "text": "Business Question 1: [Your EDA Question]\nQuestion: [Full question text]\n\nAnalysis Approach\n[Brief description of methodology]\n\n\nFindings\n[Placeholder for visualization]\nKey Insights:\n\n[Insight 1]\n[Insight 2]\n[Insight 3]"
+  },
+  {
+    "objectID": "eda.html#business-question-2-your-eda-question",
+    "href": "eda.html#business-question-2-your-eda-question",
+    "title": "Exploratory Data Analysis",
+    "section": "Business Question 2: [Your EDA Question]",
+    "text": "Business Question 2: [Your EDA Question]\nQuestion: [Full question text]\n\nAnalysis Approach\n[Brief description of methodology]\n\n\nFindings\n[Placeholder for visualization]\nKey Insights:\n\n[Insight 1]\n[Insight 2]\n[Insight 3]"
+  },
+  {
+    "objectID": "eda.html#temporal-analysis",
+    "href": "eda.html#temporal-analysis",
+    "title": "Exploratory Data Analysis",
+    "section": "Temporal Analysis",
+    "text": "Temporal Analysis\n\nPosting Patterns Over Time\nTBD - [Description of temporal patterns discovered]\n\n\nPeak Activity Analysis\nTBD Hourly Patterns:\n\nPeak hours: [Hours]\nLowest activity: [Hours]\n\nTBD - Weekly Patterns:\n\nMost active days: [Days]\nLeast active days: [Days]"
+  },
+  {
+    "objectID": "eda.html#summary",
+    "href": "eda.html#summary",
+    "title": "Exploratory Data Analysis",
+    "section": "Summary",
+    "text": "Summary\n\nOverall Insights\n\n[Insight 1]: Top AI subreddits by comments are r/technology, r/CharacterAI, and r/ChatGPT, with r/CharacterAI surprisingly second. Engagement is generally positive, especially in r/programming, and overall controversiality is low, slightly higher in r/technology.\n[Insight 2]: The popularity of AI-related Reddit posts is strongly influenced by URL presence and comment count, while text length has little effect. Highly interactive, resource-rich posts tend to gain more engagement, suggesting that content quality and relevance matter more than length.\n[Insight 3]: Engagement and scores for AI-related Reddit posts are highest Tue–Fri, 11:00–14:00 UTC, with lowest activity early mornings (00:00–06:00 UTC). Weekends show mixed activity, Saturday midday is moderately strong. Overall, timing significantly affects post performance, with discussion volume closely tracking scores.\n\n\n\nKey Takeaways\n\nSubreddit Engagement Varies: r/technology, r/CharacterAI, and r/ChatGPT lead in comments, with r/programming showing exceptionally positive engagement. Overall controversiality is low, slightly higher in r/technology.\nPost Features Drive Popularity: Inclusion of URLs and higher comment counts strongly predict post popularity, while text length has little impact. Interactive, resource-rich content performs best.\nTiming Matters: Posts gain the most engagement Tue–Fri, 11:00–14:00 UTC, with lowest activity early mornings (00:00–06:00 UTC). Timing significantly influences both scores and comment volume.\n\n\n::: {.callout-Code and Data} ## Code and Data All EDA code is available in code/eda/ directory. Results are saved in data/csv/ and visualizations in data/plots/. :::"
+  },
+  {
+    "objectID": "eda.html#business-question-1",
+    "href": "eda.html#business-question-1",
+    "title": "Exploratory Data Analysis",
+    "section": "Business Question 1:",
+    "text": "Business Question 1:\nQuestion: How Do Engagement Metrics Vary Among the Top 15 Most-Commented AI-Focused Subreddits?\n\nAnalysis Approach\n\nAggregate number of comments by subreddit using groupBy operations.\nSort the subreddits by count of comments from highest to lowest using orderBy operations.\nCalculate other engagement metrics (average controversiality, average score, average comments per hour) by subreddits.\nCreate visualization showing top 15 most engaged subreddits and their engagement scores.\nExpected outcome: Understand engagement metrics for top discussed subreddits.\n\n\n\nFindings\n\n\n\n\n\n\n\n\n\nKey Insights:\n\nThe graph shows that the top 15 most-commented AI-related subreddits include r/technology, r/CharacterAI, r/ChatGPT, r/Futurology, r/StableDiffusion, r/LocalLLaMA, r/OpenAI, r/programming, r/aiwars, r/datascience, r/MachineLearning, r/artificial, r/learnmachinelearning, r/SelfDrivingCars, and r/robotics.\nr/CharacterAI surprisingly ranks second in comments, ahead of r/ChatGPT. Mean scores generally follow subreddit ranking, except r/programming, which has an exceptionally high score, indicating more positive engagement.\nOverall, mean controversiality is low (&lt;0.1), with r/technology showing the highest, suggesting slightly more debate in its discussions."
+  },
+  {
+    "objectID": "eda.html#business-question-2",
+    "href": "eda.html#business-question-2",
+    "title": "Exploratory Data Analysis",
+    "section": "Business Question 2:",
+    "text": "Business Question 2:\nQuestion: what are the key factors that influence the popularity of AI-related Reddit posts?\n\nAnalysis Approach\n\nUse Reddit submission data filtered by AI-related subreddits.\nAnalyze the overall score distribution to understand how many posts achieve high or low engagement.\nCompute and compare text length (title + selftext) between high-score and low-score posts to determine whether verbosity impacts popularity.\nExamine the relationship between comment count and post score to measure how community interaction correlates with post success.\nCompare engagement metrics between posts that include external URLs and those that are purely text-based.\n\n\n\nFindings\n\n\n\n\n\n\n\n\n\nKey Insights:\n\nThe plot is highly right skewed\nThis indicates that a very small number of posts receive extremely high engagement, whereas the majority of posts gain little attention.\n\nKey Insights: - The distribution of high and low score posts almost completely overlap. - This indicates that text length is not a major factor that affects the popularity of posts.\n\n\n\n\n\n\n\n\n\nKey Insights: - Posts containing URLs have, on average, twice the score of posts without links. - This indicates that including external resources or references may increase score.\n\n\n\n\n\n\n\n\n\nKey Insights: - The correlation between comment count and score is approximately 0.7. - From the plot, posts with more comments tend to achieve higher scores, indicating a strong positive relationship. Summary - Among all examined features, URL presence and comment number show the strongest relationship with post popularity. - In contrast, text length does not significantly affect post scores. - These findings suggest that interactive and resource-rich posts are more likely to succeed within AI-related Reddit communities. - Implications for NLP and ML stages: Future models could incorporate features like link presence, comment activity, and engagement dynamics to predict post popularity or classify content effectiveness more accurately. - Despite expectations: longer posts do not correlate with higher engagement. This suggests that content quality or topic relevance may outweigh length as a predictor of popularity."
+  },
+  {
+    "objectID": "eda.html#business-question-3",
+    "href": "eda.html#business-question-3",
+    "title": "Exploratory Data Analysis",
+    "section": "Business Question 3:",
+    "text": "Business Question 3:\nQuestion: How does timing affect engagement&Score of AI-related posts?\n\nAnalysis Approach\n\nConvert created_utc (Unix epoch) to timestamp in UTC; extract hour of day, day of week (1=Sun … 7=Sat), and month with Spark.\nAggregate across all selected AI subreddits by each time bucket using groupBy.\nCompute engagement metrics per bucket: average score, average num_comments, and post_count for context.\nVisualize hour x day heatmaps and monthly trend lines.\nCompare engagement metrics between posts that include external URLs and those that are purely text-based.\n\n\n\nFindings\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKey Insights:\n\nPeak windows cluster around Tue–Fri, roughly 10:00–14:00 UTC, off-hours (00:00–06:00 UTC) are weaker.\nWeekends are mixed, Saturday has some mid-day strength, in almost all week, time window between 10:00–14:00 UTC showed both strong scores and num_comments.\nEarly morning UTC hours show consistently lower discussion.\nPattern alignment with score suggests timing, not just topic, affects engagement.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKey Insights:\n\nBoth score and comment counts are low in around Aug–Sep 2023, then a steady rise from Nov 2023 to a peak around May 2024.\nInterpretation: growing attention to AI topics into 2024, need to check ensure the trend isn’t driven by a few viral posts.\nIndicates discussion volume broadly tracks the score trend, supporting a true engagement lift. Summary\nBest posting windows: Tue–Fri, 11:00–14:00 UTC.\nBoth score and comment activity peak in the same weekday mid-day UTC band, reinforcing the timing effect."
+  },
+  {
+    "objectID": "nlp.html#business-question-1",
+    "href": "nlp.html#business-question-1",
+    "title": "Natural Language Processing",
+    "section": "Business Question 1:",
+    "text": "Business Question 1:\nQuestion: What are top words and terms appeared in the top AI subreddits posts 2023-2024?\n\nFindings\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKey Insights:\n\nThe most prominent insight is the dominance of generative AI models, specifically ChatGPT, as the central topic of discussion in AI-related subreddits during 2023-2024. This is evident from the high-ranking terms like ‘ai’, ‘chatgpt’, ‘model’, and ‘data’ in the bar chart and their large size in the word cloud.\nThe top terms used in the most popular AI posts suggests strong focus on the practical application and creation of content using these tools, indicated by the frequency of terms such as ‘images’, ‘create’, ‘code’, ‘text’, ‘video’, ‘prompt’, ‘work’, and ‘help’ in both plots, signaling user engagement in development, troubleshooting, and content generation."
+  },
+  {
+    "objectID": "nlp.html#business-question-2",
+    "href": "nlp.html#business-question-2",
+    "title": "Natural Language Processing",
+    "section": "Business Question 2:",
+    "text": "Business Question 2:\nQuestion: What is overall sentiment among reddits comments on AI topics\n\nFindings\n\n\n\n\n\n\n\n\n\nKey Insights:\n\nAI-related Reddit comments tend to fall cleanly into either positive or negative reactions rather than being neutral.\nThe positive group has a tall, narrow peak near +0.55 to +0.6. People who feel positively about AI tend to express sentiment in a more consistent, homogeneous way.\nThe negative distribution peaks sharply around –0.5 to –0.55, meaning most negative comments are moderately negative rather than extremely negative. Users typically express criticism or concern without intense hostility.\nBoth tails (near –1 or +1) are thin. Most users are not extremely hostile or extremely enthusiastic."
+  },
+  {
+    "objectID": "nlp.html#business-question-3",
+    "href": "nlp.html#business-question-3",
+    "title": "Natural Language Processing",
+    "section": "Business Question 3:",
+    "text": "Business Question 3:\nQuestion: How do user sentiment patterns differ across major AI-related subreddits, and what do these differences reveal about where public enthusiasm, skepticism, and concern are concentrated within the AI ecosystem?\n\nFindings\n\n\n\n\n\n\n\n\n\nKey Insights:\n\nConsumer-facing AI tools (e.g., ChatGPT, CharacterAI) produce high positivity because users directly experience benefits.\nFrontier AI, AGI, and safety-related communities produce high negativity due to deep concerns about societal impact.\nSelf-driving car technologies remain viewed skeptically, reflecting public fear about safety.\nCorporate/technology comparison forums (aiwars) show mixed, debate-driven sentiment."
+  },
+  {
+    "objectID": "nlp.html#business-question-4",
+    "href": "nlp.html#business-question-4",
+    "title": "Natural Language Processing",
+    "section": "Business Question 4:",
+    "text": "Business Question 4:\nQuestion: Which subreddits in our AI-related corpus exhibit the most positive vs. most negative average sentiment?"
+  },
+  {
+    "objectID": "nlp.html#business-question-5",
+    "href": "nlp.html#business-question-5",
+    "title": "Natural Language Processing",
+    "section": "Business Question 5:",
+    "text": "Business Question 5:\nQuestion: How does average sentiment evolve over time for the most active subreddits?\n\nFindings\n\n\n\n\n\n\n\n\n\nKey Insights:\n\nMost positive average sentiment (examples from Top 10):\n\nAIDiscussion (~0.10), AIEducation (~0.09)\nRobots, OpenSourceAI, aiamedev, AI_NewsAndTrends, AI_Agents, aipromptprogramming, ImageGenerators, ChatGPTPromptGenius (≈0.02–0.04)\n\nMost negative average sentiment (examples from Bottom 10; magnitudes are small and near zero):\n\nLLM (≈−0.02), followed by AI_News, HumansAndAI, Prompt, Futurology, SelfDrivingCars, aiwars, technology, CharacterAI, reinforcementlearning (slightly negative, all close to 0)\n\nMonthly trends (Top 5 by volume in the right panel):\n\nChatGPTCoding shows the highest positive sentiment overall with noticeable month‑to‑month swings.\nChatGPT and ChatGPTPromptGenius are modestly positive with gentle variability; both recover after mid‑period dips.\nCharacterAI remains relatively stable and low‑positive across months.\nLangChain trends upward toward the end of the window, remaining mildly positive.\n\n\nCaveats:\n\nDifferences are small in absolute value (≈±0.02–0.10), so interpret relative rankings more than raw magnitudes.\nLexicon sentiment can under/over-weight domain jargon; consider a supervised model for higher‑fidelity scoring."
+  },
+  {
+    "objectID": "nlp.html#business-question-5-1",
+    "href": "nlp.html#business-question-5-1",
+    "title": "Natural Language Processing",
+    "section": "Business Question 5:",
+    "text": "Business Question 5:\nQuestion: What are top terms used in posts among the highest engaged AI-related subreddits?\n\nFindings\nKey Insights:\n\nThe most prominent insight is the dominance of generative AI models, specifically ChatGPT, as the central topic of discussion in AI-related subreddits during 2023-2024. This is evident from the high-ranking terms like ‘ai’, ‘chatgpt’, ‘model’, and ‘data’ in the bar chart and their large size in the word cloud.\nThe top terms used in the most popular AI posts suggests strong focus on the practical application and creation of content using these tools, indicated by the frequency of terms such as ‘images’, ‘create’, ‘code’, ‘text’, ‘video’, ‘prompt’, ‘work’, and ‘help’ in both plots, signaling user engagement in development, troubleshooting, and content generation."
+  },
+  {
+    "objectID": "nlp.html#business-question-6",
+    "href": "nlp.html#business-question-6",
+    "title": "Natural Language Processing",
+    "section": "Business Question 6:",
+    "text": "Business Question 6:\nQuestion: Which AI discussion topics exhibit the highest sentiment polarization?\n\nFindings\n\n\n\n\n\n\n\n\n\nKey Insights:\n\nTopics mixing AI with geopolitics (Topic 4) create the highest polarization\nDiscussions about companies (OpenAI, Microsoft) also generate strong emotional divergence\nTechnical topics (formatting, model information) are low-variance and emotionally stable\nRedditors agree when talking about tech, but disagree strongly when AI intersects with politics, ethics, or company actions"
+  },
+  {
+    "objectID": "nlp.html#business-question-7",
+    "href": "nlp.html#business-question-7",
+    "title": "Natural Language Processing",
+    "section": "Business Question 7:",
+    "text": "Business Question 7:\nQuestion: How is comment length related to sentiment in AI discussions?\n\nFindings\n\n\n\n\n\n\n\n\n\nKey Insights:\n\nShort comments (1–10 tokens) have: Widest sentiment spread with many extreme positive/negative outliers (Interpretation: “hot takes”, sarcasm, quick reactions)\nMedium-length (30–120 tokens): Narrower distribution, clustered near zero (neutral explanations or balanced opinions)\nVery long comments (120+): Slightly more positive median and low variance (thoughtful, constructive discussion)\nSummary: The shorter the comment, the more emotional it tends to be. Longer comments are consistently more neutral. Emotional volatility in AI-related communities primarily comes from quick, short remarks, not long-form explanations"
+  },
+  {
+    "objectID": "nlp.html#short-comments-carry-extreme-sentiment-while-longer-comments-are-steadier-and-slightly-positive.-meaningful-insights-come-from-longer-posts-short-ones-mostly-reflect-quick-emotional-reactions.",
+    "href": "nlp.html#short-comments-carry-extreme-sentiment-while-longer-comments-are-steadier-and-slightly-positive.-meaningful-insights-come-from-longer-posts-short-ones-mostly-reflect-quick-emotional-reactions.",
+    "title": "Natural Language Processing",
+    "section": "Short comments carry extreme sentiment, while longer comments are steadier and slightly positive. Meaningful insights come from longer posts; short ones mostly reflect quick, emotional reactions.",
+    "text": "Short comments carry extreme sentiment, while longer comments are steadier and slightly positive. Meaningful insights come from longer posts; short ones mostly reflect quick, emotional reactions.\n\n\n\n\n\n\nTip\n\n\n\nAll NLP code is in code/nlp/ directory."
+  },
+  {
+    "objectID": "ml.html#business-question-1",
+    "href": "ml.html#business-question-1",
+    "title": "Machine Learning",
+    "section": "Business Question 1:",
+    "text": "Business Question 1:\nQuestion: How do distinct thematic clusters of Reddit users shape the overall sentiment landscape toward Artificial Intelligence (AI)? – Where public concerns or enthusiasm are most concentrated.\n\nProblem Formulation\n\nTask Type: Clustering\nTarget Variable: Number of clusters and cluster features\nEvaluation Metric: [Primary metric]\n\n\n\nMethod\nSentiment analysis was applied to each comment to classify it as positive, neutral, or negative. K-means clustering was then performed on the textual content of comments from AI-related subreddits, using the sentiment label (positive or negative) as an accompanying attribute. Comments labeled as neutral were excluded from the clustering process to improve signal clarity.\nAn Elbow analysis was conducted to evaluate the optimal number of clusters across multiple configurations of sample sizes and feature dimensions. These configurations were chosen to explore the trade-off between execution time and clustering quality. The final selection of sample size and number of features balanced computational efficiency with the interpretability and stability of the Elbow curve.\n\n\nHypterparameter tuning\n\nSample size\n\nTested with sample size 50,000, 100,000, 500,000 and 1,000,000.\nKmeans struggles for a sample over 500,000 with long execution time. There is no significant improvement by increasing the sample size from 500,000 to 1,000,000.\n500,000 sample size is selected for the clustering.\n\nNumber of features\n\nTested with 10, 30, 50, 100, 1000 features.\n\n100 features faces the curse of dimensionality, which is not recommended.\n\nThere is significant imrpovement incresing features from 10 to 30. Clusters start to become granular when feature is over 30.\n30 features is selected for the clustering.\n\n\n\n\nData Output\nfile path: ‘../data/csv/ml/ml_kmeans_cluster_analysis.csv’\n‘../data/csv/ml/ml_kmeans_cluster_analysis.json’"
+  },
+  {
+    "objectID": "ml.html#k-means-cluster-summary-cleaned-top-terms",
+    "href": "ml.html#k-means-cluster-summary-cleaned-top-terms",
+    "title": "Machine Learning",
+    "section": "K-Means Cluster Summary (Cleaned Top Terms)",
+    "text": "K-Means Cluster Summary (Cleaned Top Terms)\n\n\n\n\n\n\n\n\n\n\n\ncluster_id\nsize\nnegative_count\npositive_count\npositive_ratio\ntop_terms\n\n\n\n\n0\n32132\n15244\n16888\n0.5256\n[‘ai’, ‘people’, ‘bot’, ‘image’, ‘reply’, ‘post’, ‘questions’, ‘chatgpt’, ‘moderators’, ‘gpt-4’, ‘discord’, ‘chatgpt-related’, ‘support@openai.com’, ‘bots’, ‘prompt’, ‘email’]\n\n\n1\n5728\n3165\n2563\n0.4475\n[‘people’, ‘ai’, ‘data’, ‘model’, ‘things’, ‘human’, ‘us’, ‘difference’]\n\n\n2\n361261\n192305\n168956\n0.4677\n[‘ai’, ‘people’, ‘reddit’, ‘problem’, ‘data’, ‘free’, ‘maybe’, ‘something’, ‘lot’, ‘read’]\n\n\n3\n824\n442\n382\n0.4636\n[‘ai’, ‘people’, ‘data’, ‘human’, ‘room’, ‘rubber’, ‘art’, ‘model’, ‘things’]\n\n\n4\n76\n36\n40\n0.5263\n[‘return’, ‘def’, ‘import’, ‘function’, ‘const’, ‘prompt’, ‘code’, ‘model’, ‘user’, ‘data’, ‘value’, ‘llama_model_loader’, ‘txt2img’, ‘inpaint’]\n\n\n5\n99379\n52652\n46727\n0.4702\n[‘people’, ‘ai’, ‘model’, ‘data’, ‘comment’, ‘questions’, ‘things’, ‘lot’, ‘post’]\n\n\n\n\nVisualization\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKMeans Clustering Results\nWe applied KMeans clustering to the Reddit comments dataset and identified six prominent clusters representing different thematic and sentiment-based conversation groups. Each cluster is characterized by unique linguistic patterns, sentiment profiles, and dominant discussion topics.\nSummary of the six clusters:\n\nCluster 0 – Practical Task-Focused Users Users talk about using or interacting with AI (e.g., “like,” “get,” “people”). Sentiment is mixed but slightly positive.\nCluster 1 – Technical Analysis & Model Performance Conversations include technical terms, model behavior, accuracy, training, etc. Sentiment is generally neutral or mildly negative depending on concerns about model limitations.\nCluster 2 – Ethical & Societal Concerns Themes include bias, job displacement, danger, policy, and regulation. This cluster shows the lowest positive sentiment, indicating worry-heavy discussions.\nCluster 3 – AI Enthusiasts & Optimists Highly positive cluster featuring excitement around breakthroughs, tools, and future potential. Contains the highest positive ratio among all clusters.\nCluster 4 – User Experience / Product Frustrations Users express frustration about bugs, access limits, hallucinations, or pricing. Strongly negative-leaning sentiment.\nCluster 5 – Creative & Exploratory Use Cases Discussions about using AI for writing, art, brainstorming, and personal projects. Sentiment is generally positive and exploratory.\n\n\n\nBusiness Insight\nThe clustering reveals that sentiment toward AI is not uniform across Reddit—it strongly depends on the type of conversation. Three key insights emerge:\n\nPositive sentiment is driven by practical, creative, and future-oriented users (Clusters 0, 3, 5). These groups represent excitement and adoption—critical signals of market readiness and user enthusiasm.\nNegative sentiment concentrates in two well-defined thematic zones (Clusters 2 and 4).\n\nEthical/societal concerns (Cluster 2)\nProduct usability frustrations (Cluster 4) These indicate areas where AI companies could focus on improving public trust and product reliability.\n\nTechnical discussion (Cluster 1) remains mostly neutral, showing that informed users are more analytical than emotional.\n\nOverall, user sentiment on Reddit is segmented, and KMeans clustering makes these segments visible—allowing organizations to understand which conversation themes drive public perception of AI."
+  },
+  {
+    "objectID": "ml.html#question-2-can-we-predict-which-comments-will-receive-high-engagement",
+    "href": "ml.html#question-2-can-we-predict-which-comments-will-receive-high-engagement",
+    "title": "Machine Learning",
+    "section": "Question 2: Can we predict which comments will receive high engagement?",
+    "text": "Question 2: Can we predict which comments will receive high engagement?\nAnalysis Type: ML (binary classification)\nBusiness value: Surface content likely to gain traction; guide curation and moderation focus.\nTechnical approach: - Data: - Inputs from NLP preprocessing in code/nlp/preprocess.py written to s3a://&lt;net-id&gt;-dsan6000-datasets/project/nlp/preprocessed/comments/. - Feature set produced by code/ml/feature_engineering.py → s3a://&lt;net-id&gt;-dsan6000-datasets/project/ml/features/comments/. - Features (see feature_engineering.py): - TF‑IDF vector over tokens_clean. - Simple text stats: token_len, clean_text_len. - Label: - High engagement = 1 if score &gt;= 10, else 0 (configurable via --score-threshold). - Model and training (see train_classifier.py): - Spark ML RandomForestClassifier (defaults tuned for speed: trees≈50, depth≈10, subsampling≈0.7, feature subset=sqrt). - Cluster run via uv run python -m code.ml.train_classifier &lt;net-id&gt; --data-type comments --master spark://&lt;master-ip&gt;:7077. - Results written to: - Metrics: s3a://&lt;net-id&gt;-dsan6000-datasets/project/ml/results/comments/metrics/ - Confusion: s3a://&lt;net-id&gt;-dsan6000-datasets/project/ml/results/comments/confusion/ - Visualization: - Local sync + plotting with ml_plots.py → ml_insights.png.\nResults (from classifiermetrics.png): - AUC ≈ 0.59 - Accuracy ≈ 0.90 - F1 ≈ 0.86 - Confusion matrix shows most predictions concentrated in a single class, indicating class imbalance and a conservative decision boundary.\nFigure: classifier metrics and confusion matrix\n\n\n\n\n\n\n\n\n\nCommentary: - The ROC AUC (~0.59) indicates limited ranking power beyond chance, consistent with a highly imbalanced label where the majority class dominates. - Accuracy and F1 are high largely because the model predicts the majority class correctly; per‑class precision/recall would clarify minority performance. - The confusion matrix shows predictions collapsed into a single column (one predicted class), reinforcing that class weighting/thresholding is needed. - Action: introduce classWeightCol or re‑balance the training set; sweep the decision threshold (PR/ROC curves) and report macro‑averaged metrics.\nInterpretation: - The high accuracy and F1 together with modest AUC suggest the dataset is imbalanced and the model is strong at identifying the majority class but only moderately discriminative overall. - For business use, the current model can act as a coarse filter, but recall/precision by class should be reported to ensure we aren’t missing many high‑engagement items.\nNext steps (short‑term improvements): - Balance the classes (downsample majority, or use classWeightCol) and report per‑class precision/recall. - Add richer features (e.g., subreddit, hour‑of‑day, author history) and calibrate probabilities. - Log top TF‑IDF terms via feature importance (export vocabulary indices to human‑readable terms) to explain drivers. —\n::: {.callout-Code and Data} All ML code is in code/ml/ directory. Models saved in code/ml/models/. :::"
+  }
+]

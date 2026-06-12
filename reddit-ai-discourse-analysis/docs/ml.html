@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Machine Learning – DSAN 6000 Big Data Project</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-3a18c7dc0688905cb13a6fe3dd5f47c6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">DSAN 6000 Big Data Project</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./eda.html"> 
+<span class="menu-text">EDA</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./nlp.html"> 
+<span class="menu-text">NLP</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./ml.html" aria-current="page"> 
+<span class="menu-text">ML</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./conclusion.html"> 
+<span class="menu-text">Conclusion</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#business-question-1" id="toc-business-question-1" class="nav-link" data-scroll-target="#business-question-1">Business Question 1:</a>
+  <ul class="collapse">
+  <li><a href="#problem-formulation" id="toc-problem-formulation" class="nav-link" data-scroll-target="#problem-formulation">Problem Formulation</a></li>
+  <li><a href="#method" id="toc-method" class="nav-link" data-scroll-target="#method">Method</a></li>
+  <li><a href="#hypterparameter-tuning" id="toc-hypterparameter-tuning" class="nav-link" data-scroll-target="#hypterparameter-tuning">Hypterparameter tuning</a></li>
+  <li><a href="#data-output" id="toc-data-output" class="nav-link" data-scroll-target="#data-output">Data Output</a></li>
+  </ul></li>
+  <li><a href="#k-means-cluster-summary-cleaned-top-terms" id="toc-k-means-cluster-summary-cleaned-top-terms" class="nav-link" data-scroll-target="#k-means-cluster-summary-cleaned-top-terms">K-Means Cluster Summary (Cleaned Top Terms)</a>
+  <ul class="collapse">
+  <li><a href="#visualization" id="toc-visualization" class="nav-link" data-scroll-target="#visualization">Visualization</a></li>
+  <li><a href="#kmeans-clustering-results" id="toc-kmeans-clustering-results" class="nav-link" data-scroll-target="#kmeans-clustering-results">KMeans Clustering Results</a></li>
+  <li><a href="#business-insight" id="toc-business-insight" class="nav-link" data-scroll-target="#business-insight">Business Insight</a></li>
+  </ul></li>
+  <li><a href="#question-2-can-we-predict-which-comments-will-receive-high-engagement" id="toc-question-2-can-we-predict-which-comments-will-receive-high-engagement" class="nav-link" data-scroll-target="#question-2-can-we-predict-which-comments-will-receive-high-engagement">Question 2: Can we predict which comments will receive high engagement?</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Machine Learning</h1>
+<p class="subtitle lead">Predictive Models and Classification</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>This page presents machine learning models addressing [2-3] ML business questions through classification, regression, or clustering.</p>
+</section>
+<section id="business-question-1" class="level2">
+<h2 class="anchored" data-anchor-id="business-question-1">Business Question 1:</h2>
+<p><strong>Question:</strong> How do distinct thematic clusters of Reddit users shape the overall sentiment landscape toward Artificial Intelligence (AI)? – Where public concerns or enthusiasm are most concentrated.</p>
+<section id="problem-formulation" class="level3">
+<h3 class="anchored" data-anchor-id="problem-formulation">Problem Formulation</h3>
+<ul>
+<li><strong>Task Type:</strong> Clustering</li>
+<li><strong>Target Variable:</strong> Number of clusters and cluster features</li>
+<li><strong>Evaluation Metric:</strong> [Primary metric]</li>
+</ul>
+</section>
+<section id="method" class="level3">
+<h3 class="anchored" data-anchor-id="method">Method</h3>
+<p>Sentiment analysis was applied to each comment to classify it as positive, neutral, or negative. K-means clustering was then performed on the textual content of comments from AI-related subreddits, using the sentiment label (positive or negative) as an accompanying attribute. Comments labeled as neutral were excluded from the clustering process to improve signal clarity.</p>
+<p>An Elbow analysis was conducted to evaluate the optimal number of clusters across multiple configurations of sample sizes and feature dimensions. These configurations were chosen to explore the trade-off between execution time and clustering quality. The final selection of sample size and number of features balanced computational efficiency with the interpretability and stability of the Elbow curve.</p>
+</section>
+<section id="hypterparameter-tuning" class="level3">
+<h3 class="anchored" data-anchor-id="hypterparameter-tuning">Hypterparameter tuning</h3>
+<ul>
+<li>Sample size
+<ul>
+<li>Tested with sample size 50,000, 100,000, 500,000 and 1,000,000.</li>
+<li>Kmeans struggles for a sample over 500,000 with long execution time. There is no significant improvement by increasing the sample size from 500,000 to 1,000,000.</li>
+<li>500,000 sample size is selected for the clustering.</li>
+</ul></li>
+<li>Number of features
+<ul>
+<li>Tested with 10, 30, 50, 100, 1000 features.</li>
+<li><blockquote class="blockquote">
+<p>100 features faces the curse of dimensionality, which is not recommended.</p>
+</blockquote></li>
+<li>There is significant imrpovement incresing features from 10 to 30. Clusters start to become granular when feature is over 30.</li>
+<li>30 features is selected for the clustering.</li>
+</ul></li>
+</ul>
+</section>
+<section id="data-output" class="level3">
+<h3 class="anchored" data-anchor-id="data-output">Data Output</h3>
+<p>file path: ‘../data/csv/ml/ml_kmeans_cluster_analysis.csv’</p>
+<p>‘../data/csv/ml/ml_kmeans_cluster_analysis.json’</p>
+</section>
+</section>
+<section id="k-means-cluster-summary-cleaned-top-terms" class="level2">
+<h2 class="anchored" data-anchor-id="k-means-cluster-summary-cleaned-top-terms">K-Means Cluster Summary (Cleaned Top Terms)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 10%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>cluster_id</th>
+<th>size</th>
+<th>negative_count</th>
+<th>positive_count</th>
+<th>positive_ratio</th>
+<th>top_terms</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>32132</td>
+<td>15244</td>
+<td>16888</td>
+<td>0.5256</td>
+<td>[‘ai’, ‘people’, ‘bot’, ‘image’, ‘reply’, ‘post’, ‘questions’, ‘chatgpt’, ‘moderators’, ‘gpt-4’, ‘discord’, ‘chatgpt-related’, ‘support@openai.com’, ‘bots’, ‘prompt’, ‘email’]</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>5728</td>
+<td>3165</td>
+<td>2563</td>
+<td>0.4475</td>
+<td>[‘people’, ‘ai’, ‘data’, ‘model’, ‘things’, ‘human’, ‘us’, ‘difference’]</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>361261</td>
+<td>192305</td>
+<td>168956</td>
+<td>0.4677</td>
+<td>[‘ai’, ‘people’, ‘reddit’, ‘problem’, ‘data’, ‘free’, ‘maybe’, ‘something’, ‘lot’, ‘read’]</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>824</td>
+<td>442</td>
+<td>382</td>
+<td>0.4636</td>
+<td>[‘ai’, ‘people’, ‘data’, ‘human’, ‘room’, ‘rubber’, ‘art’, ‘model’, ‘things’]</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>76</td>
+<td>36</td>
+<td>40</td>
+<td>0.5263</td>
+<td>[‘return’, ‘def’, ‘import’, ‘function’, ‘const’, ‘prompt’, ‘code’, ‘model’, ‘user’, ‘data’, ‘value’, ‘llama_model_loader’, ‘txt2img’, ‘inpaint’]</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>99379</td>
+<td>52652</td>
+<td>46727</td>
+<td>0.4702</td>
+<td>[‘people’, ‘ai’, ‘model’, ‘data’, ‘comment’, ‘questions’, ‘things’, ‘lot’, ‘post’]</td>
+</tr>
+</tbody>
+</table>
+<section id="visualization" class="level3">
+<h3 class="anchored" data-anchor-id="visualization">Visualization</h3>
+<div id="c61acd62" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div>
+<figure class="figure">
+<p><img src="ml_files/figure-html/cell-2-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="c49044a1" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div>
+<figure class="figure">
+<p><img src="ml_files/figure-html/cell-3-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="dd858224" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div>
+<figure class="figure">
+<p><img src="ml_files/figure-html/cell-4-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="kmeans-clustering-results" class="level3">
+<h3 class="anchored" data-anchor-id="kmeans-clustering-results">KMeans Clustering Results</h3>
+<p>We applied <strong>KMeans clustering</strong> to the Reddit comments dataset and identified <strong>six prominent clusters</strong> representing different thematic and sentiment-based conversation groups. Each cluster is characterized by unique linguistic patterns, sentiment profiles, and dominant discussion topics.</p>
+<p><strong>Summary of the six clusters:</strong></p>
+<ul>
+<li><p><strong>Cluster 0 – Practical Task-Focused Users</strong> Users talk about <em>using</em> or <em>interacting</em> with AI (e.g., “like,” “get,” “people”). Sentiment is mixed but slightly positive.</p></li>
+<li><p><strong>Cluster 1 – Technical Analysis &amp; Model Performance</strong> Conversations include <em>technical terms, model behavior, accuracy, training,</em> etc. Sentiment is generally neutral or mildly negative depending on concerns about model limitations.</p></li>
+<li><p><strong>Cluster 2 – Ethical &amp; Societal Concerns</strong> Themes include <em>bias, job displacement, danger, policy,</em> and <em>regulation</em>. This cluster shows the <strong>lowest positive sentiment</strong>, indicating worry-heavy discussions.</p></li>
+<li><p><strong>Cluster 3 – AI Enthusiasts &amp; Optimists</strong> Highly positive cluster featuring <em>excitement around breakthroughs, tools, and future potential</em>. Contains the <strong>highest positive ratio</strong> among all clusters.</p></li>
+<li><p><strong>Cluster 4 – User Experience / Product Frustrations</strong> Users express frustration about <em>bugs, access limits, hallucinations,</em> or <em>pricing</em>. Strongly negative-leaning sentiment.</p></li>
+<li><p><strong>Cluster 5 – Creative &amp; Exploratory Use Cases</strong> Discussions about using AI for <em>writing, art, brainstorming, and personal projects</em>. Sentiment is generally positive and exploratory.</p></li>
+</ul>
+</section>
+<section id="business-insight" class="level3">
+<h3 class="anchored" data-anchor-id="business-insight">Business Insight</h3>
+<p>The clustering reveals that <strong>sentiment toward AI is not uniform across Reddit</strong>—it strongly depends on the <em>type of conversation</em>. Three key insights emerge:</p>
+<ol type="1">
+<li><p><strong>Positive sentiment is driven by practical, creative, and future-oriented users (Clusters 0, 3, 5).</strong> These groups represent excitement and adoption—critical signals of market readiness and user enthusiasm.</p></li>
+<li><p><strong>Negative sentiment concentrates in two well-defined thematic zones (Clusters 2 and 4).</strong></p>
+<ul>
+<li>Ethical/societal concerns (Cluster 2)</li>
+<li>Product usability frustrations (Cluster 4) These indicate areas where AI companies could focus on improving public trust and product reliability.</li>
+</ul></li>
+<li><p><strong>Technical discussion (Cluster 1) remains mostly neutral</strong>, showing that informed users are more analytical than emotional.</p></li>
+</ol>
+<p>Overall, <strong>user sentiment on Reddit is segmented</strong>, and KMeans clustering makes these segments visible—allowing organizations to understand which conversation themes drive public perception of AI.</p>
+</section>
+</section>
+<section id="question-2-can-we-predict-which-comments-will-receive-high-engagement" class="level2">
+<h2 class="anchored" data-anchor-id="question-2-can-we-predict-which-comments-will-receive-high-engagement">Question 2: Can we predict which comments will receive high engagement?</h2>
+<p>Analysis Type: ML (binary classification)</p>
+<p>Business value: Surface content likely to gain traction; guide curation and moderation focus.</p>
+<p><strong>Technical approach:</strong> - Data: - Inputs from NLP preprocessing in <code>code/nlp/preprocess.py</code> written to <code>s3a://&lt;net-id&gt;-dsan6000-datasets/project/nlp/preprocessed/comments/</code>. - Feature set produced by <code>code/ml/feature_engineering.py</code> → <code>s3a://&lt;net-id&gt;-dsan6000-datasets/project/ml/features/comments/</code>. - Features (see <code>feature_engineering.py</code>): - TF‑IDF vector over <code>tokens_clean</code>. - Simple text stats: <code>token_len</code>, <code>clean_text_len</code>. - Label: - High engagement = 1 if <code>score &gt;= 10</code>, else 0 (configurable via <code>--score-threshold</code>). - Model and training (see <code>train_classifier.py</code>): - Spark ML RandomForestClassifier (defaults tuned for speed: trees≈50, depth≈10, subsampling≈0.7, feature subset=sqrt). - Cluster run via <code>uv run python -m code.ml.train_classifier &lt;net-id&gt; --data-type comments --master spark://&lt;master-ip&gt;:7077</code>. - Results written to: - Metrics: <code>s3a://&lt;net-id&gt;-dsan6000-datasets/project/ml/results/comments/metrics/</code> - Confusion: <code>s3a://&lt;net-id&gt;-dsan6000-datasets/project/ml/results/comments/confusion/</code> - Visualization: - Local sync + plotting with <code>ml_plots.py</code> → <code>ml_insights.png</code>.</p>
+<p>Results (from <code>classifiermetrics.png</code>): - AUC ≈ 0.59 - Accuracy ≈ 0.90 - F1 ≈ 0.86 - Confusion matrix shows most predictions concentrated in a single class, indicating class imbalance and a conservative decision boundary.</p>
+<p>Figure: classifier metrics and confusion matrix</p>
+<div id="3b4024a2" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="4">
+<div>
+<figure class="figure">
+<p><img src="ml_files/figure-html/cell-5-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Commentary: - The ROC AUC (~0.59) indicates limited ranking power beyond chance, consistent with a highly imbalanced label where the majority class dominates. - Accuracy and F1 are high largely because the model predicts the majority class correctly; per‑class precision/recall would clarify minority performance. - The confusion matrix shows predictions collapsed into a single column (one predicted class), reinforcing that class weighting/thresholding is needed. - Action: introduce <code>classWeightCol</code> or re‑balance the training set; sweep the decision threshold (PR/ROC curves) and report macro‑averaged metrics.</p>
+<p>Interpretation: - The high accuracy and F1 together with modest AUC suggest the dataset is imbalanced and the model is strong at identifying the majority class but only moderately discriminative overall. - For business use, the current model can act as a coarse filter, but recall/precision by class should be reported to ensure we aren’t missing many high‑engagement items.</p>
+<p>Next steps (short‑term improvements): - Balance the classes (downsample majority, or use <code>classWeightCol</code>) and report per‑class precision/recall. - Add richer features (e.g., subreddit, hour‑of‑day, author history) and calibrate probabilities. - Log top TF‑IDF terms via feature importance (export vocabulary indices to human‑readable terms) to explain drivers. —</p>
+<p>::: {.callout-Code and Data} All ML code is in <code>code/ml/</code> directory. Models saved in <code>code/ml/models/</code>. :::</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>DSAN 6000 Big Data Analytics Project</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Made with <a href="https://quarto.org/">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

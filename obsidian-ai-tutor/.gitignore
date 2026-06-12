@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Node / Obsidian plugin
+node_modules/
+backend/plugin/main.js
+backend/plugin/main.js.map
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# Vendor caches (MinerU models, editor vendors) — install locally
+backend/vendor/
+backend/data/extracted/
+backend/data/*.pdf
+
+# Quarto / site builds
+_site/
+.quarto/
+docs/_site/
+
+# IDE
+.vscode/
+.idea/
+.cursor/*
+!.cursor/rules/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

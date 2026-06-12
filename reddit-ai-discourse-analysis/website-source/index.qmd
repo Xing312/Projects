@@ -1,0 +1,221 @@
+---
+title: "Project Title"
+subtitle: "DSAN 6000 Big Data Analytics - Fall 2025"
+---
+
+## Team Members
+
+- Sean Morris
+- Xiaolong Zhou
+- Yubo Xing
+- Mengjia Wei
+
+## Project Overview
+
+**High-Level Problem Statement:**
+
+AI-related discussions on Reddit have grown rapidly, but engagement, sentiment, and topic dynamics vary widely across subreddits, post types, and user communities.
+The goal of this project is to understand how people engage with AI content, identify what drives popularity, analyze sentiment and discourse patterns, and build predictive or clustering models to uncover deeper behavioral insights.
+By combining Exploratory Data Analysis (EDA), Natural Language Processing (NLP), and Machine Learning (ML), the project seeks to answer:
+
+- Which AI communities receive the most engagement, and why?
+- What content characteristics (timing, links, text length, comment activity) influence popularity?
+- How do sentiment and discussion themes vary across subreddits and over time?
+- What user clusters or content patterns dominate the AI discourse ecosystem?
+- Can we predict high-engagement content?
+
+Overall, this project provides a data-driven understanding of the evolving public conversation around AI.
+
+### Dataset
+
+- **Source:** Reddit Comments and Submissions
+- **Time Period:** 2023 - 2024
+- **Subreddits:** [
+    "datascience", "DataScience",
+    "deeplearning", "DeepLearning",
+    "MachineLearning", "machinelearning",
+    "artificial",
+    "ArtificialIntelligence",'artificialintelligence',
+    "ChatGPT", "chatgpt",
+    "OpenAI", "openai",
+    "generativeAI", "generativeai",
+    "gemini",
+    "GoogleGeminiAI", "GoogleGemini",
+    "AIArt", "AIModeling",
+    "AI_Agents",
+    "aipromptprogramming",
+    "learnmachinelearning", "Anthropic",
+    'ai', 'AI', "mlscaling", "AINewsAndTrends",
+    'ml', 'ML', 'MLQuestions', 'mlpapers', 'DeepLearningPapers', 'DataEngineering',
+    "LLM", "LocalLLaMA", "LocalLLM",
+    "Prompt",
+    "PromptEngineering",
+    "AItools",
+    "Futurology",
+    "AGI",
+    "AIEthics",
+    "MLOps",
+    "AIProgramming",
+    "programming",
+    "NeuralNetworks",
+    "BayesianStatistics",
+    "reinforcementlearning",
+    "robottaxi",
+    "SelfDrivingCars",
+    "robotics",
+    "Drone",
+    "robots",
+    "technology",
+    "StableDiffusion",
+    "Midjourney",
+    "ImageGenerators",
+    "LLMDevs",
+    "NovelAI",
+    "AutoGenAI",
+    "Claude",
+    "AIEducation",
+    "AIMusic",
+    "AIVideo",
+    "AIWriting",
+    "AIinFinance",
+    "PromptCraft",
+    "AIInfra",
+    "AIEthicsTal",
+    "FutureTech",
+    "HumansAndAI",
+    "Artificial", "aiprogramming", "waymo", "ImagenAI", "antiai","CharacterAI", "agi", "aiwars",
+    "Computervision", "ComputerVision", "ComputerVisionML", "MachineVision", "Autoencoders",
+    "DeepFakesSFW", "AIProductManagers",
+    "MachineLearningMemes", "DeepRL", "analytics",
+    "AI_Made_This", "LanguageTechnology", "NeuralArchitectureSearch", "RepresentationLearning",
+    "AITech",
+    "GenerativeArt",
+    "OpenSourceAI",
+    "AI_Research",
+    "AIDiscussion",
+    "GPT3",
+    "ChatGPTCoding",
+    "ChatGPTPromptGenius",
+    "NeuralNetworkArt",
+    "AIforScience",
+    "AI_Community",
+    "AI_Design",
+    "AIProductivity",
+    "AIToolsAndTips",
+    "AIStartups",
+    "AIEthicsAndPolicy",
+    "AI_Artists",
+    "GenAIApps", "CarAI", 'aigamedev', "edtech",
+    "AIillustration", "ADAS", "UrbanAutonomy" , "ollama", "Perplexity_ai", "AIinHealthcare",
+    "AIEngineering", "PyTorch", "TensorFlow", "AutonomousVehicles", "AVDatasets",
+    "AIResearchPapers", "deepmind", "LangChain", "HuggingFace", "AutoGPT",
+    "PromptBattles", "AI_News", "GenerativeAIArt", "AI_Debate", "OpenAI_Developers",
+]
+- **Scale:** [Total rows - 11M]
+- **Size:** [Total 1.762 GB]
+
+### Business Questions
+
+We address 10 business questions spanning three analytical approaches:
+
+**Exploratory Data Analysis (EDA):**
+
+1. How Do Engagement Metrics Vary Among the Top 15 Most-Commented AI-Focused Subreddits?
+2. what are the key factors that influence the popularity of AI-related Reddit posts?
+3. How does timing affect engagement&Score of AI-related posts?
+
+**Natural Language Processing (NLP):**
+
+4. What are top words and terms appeared in the top AI subreddits posts 2023-2024?
+5. Which subreddits in our AI-related corpus exhibit the most positive vs. most negative average sentiment?
+6. How does average sentiment evolve over time for the most active subreddits?
+7. Which AI discussion topics exhibit the highest sentiment polarization?
+8. How is comment length related to sentiment in AI discussions?
+
+
+**Machine Learning (ML):**
+
+9. How do distinct thematic clusters of Reddit users shape the overall sentiment landscape toward Artificial Intelligence (AI)? -- Where public concerns or enthusiasm are most concentrated.
+10. Can we predict which comments will receive high engagement?
+
+## Methodology
+
+### Data Processing Infrastructure
+
+- **Platform:** Apache Spark cluster on AWS EC2
+- **Processing:** Distributed computing with PySpark
+- **Storage:** Amazon S3 for data lake architecture
+- **Scale:** Processing hundreds of millions of rows
+
+### Analysis Pipeline
+
+1. **Data Acquisition & Filtering** (Milestone 0)
+   - Copy full Reddit dataset from source bucket
+   - Filter to subreddits of interest
+   - Generate dataset statistics
+
+2. **Exploratory Data Analysis** (Milestone 1) → [EDA Page](eda.qmd)
+   - Statistical analysis
+   - Temporal patterns
+   - Community comparisons
+
+3. **Natural Language Processing** (Milestone 2) → [NLP Page](nlp.qmd)
+   - Sentiment analysis
+   - Topic modeling
+   - Text mining
+
+4. **Machine Learning** (Milestone 3) → [ML Page](ml.qmd)
+   - Feature engineering
+   - Model training and evaluation
+   - Prediction and classification
+
+5. **Final Analysis** (Milestone 4) → [Conclusion](conclusion.qmd)
+   - Synthesis of findings
+   - Business recommendations
+
+## Key Findings Preview
+
+
+### Major Insights
+
+**1. Finding 1 - from EDA:**
+
+- Top communities: r/technology, r/CharacterAI, and r/ChatGPT lead in activity; r/programming shows unusually high positive engagement.
+- Drivers of popularity: Posts with URLs receive ~2× higher scores; comment count strongly correlates with score; text length does not matter.
+- Timing effects: Best engagement occurs Tue–Fri, 11:00–14:00 UTC; lowest activity is 00:00–06:00 UTC.
+- Trends: Engagement climbs steadily into 2024, peaking around May.
+
+**2. Finding 2 - from NLP**
+- Dominant themes: Generative AI (ChatGPT, models, prompts) dominates discussion across AI subreddits.
+- Sentiment pattern: Comments are moderately polarized (peaks around +0.55 and –0.5) with few extreme opinions.
+- Community differences: Consumer-facing subreddits are most positive; safety/AGI and self-driving communities lean negative.
+- Polarizing topics: AI + geopolitics and company-related discussions show highest sentiment divergence.
+- Comment length: Short comments show volatile sentiment; longer comments are neutral and steady.
+
+**3. Finding 3 - from ML**
+- Clustering: Six user conversation clusters emerge—practical users, technical analysis, societal concerns, enthusiasts, product frustrations, and creative users.
+- Sentiment segments: Positive sentiment clusters around practical/creative use; negative sentiment clusters around ethics and product issues.
+- Engagement prediction: Random Forest shows high accuracy but low AUC (0.59) due to class imbalance; the model primarily predicts the majority class.
+- Next steps: Rebalance classes and add metadata (subreddit, timing, user features) to improve predictive performance.
+
+### Business Impact
+
+This analysis reveals what drives engagement, sentiment, and user behavior in AI discussions on Reddit. It helps identify the most influential communities, the content types that gain traction (e.g., links, active discussion), and the timing that maximizes visibility. Sentiment and clustering results highlight where enthusiasm, skepticism, and product frustrations are concentrated—useful for tailoring messaging, improving product features, and monitoring public perception. Overall, the insights support better community targeting, reputation management, and data-informed product decisions.
+
+## Navigation
+
+Use the navigation bar above to explore:
+
+- **[EDA](eda.qmd)**: Exploratory data analysis with statistical insights and temporal patterns
+- **[NLP](nlp.qmd)**: Natural language processing analysis including sentiment and topics
+- **[ML](ml.qmd)**: Machine learning models and predictions
+- **[Conclusion](conclusion.qmd)**: Summary of findings and recommendations
+
+## Repository
+
+- **GitHub:** https://github.com/gu-dsan6000/fall-2025-project-team12
+- **Documentation:** All code, data outputs, and analysis documentation available in repository
+
+---
+
+*Last updated: [Date]*

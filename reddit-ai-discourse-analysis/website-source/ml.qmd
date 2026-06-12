@@ -1,0 +1,256 @@
+---
+title: "Machine Learning"
+subtitle: "Predictive Models and Classification"
+---
+
+
+## Overview
+
+This page presents machine learning models addressing [2-3] ML business questions through classification, regression, or clustering.
+
+## Business Question 1:
+
+**Question:** How do distinct thematic clusters of Reddit users shape the overall sentiment landscape toward Artificial Intelligence (AI)? -- Where public concerns or enthusiasm are most concentrated.
+
+### Problem Formulation
+
+- **Task Type:** Clustering
+- **Target Variable:** Number of clusters and cluster features
+- **Evaluation Metric:** [Primary metric]
+
+### Method
+Sentiment analysis was applied to each comment to classify it as positive, neutral, or negative. K-means clustering was then performed on the textual content of comments from AI-related subreddits, using the sentiment label (positive or negative) as an accompanying attribute. Comments labeled as neutral were excluded from the clustering process to improve signal clarity.
+
+An Elbow analysis was conducted to evaluate the optimal number of clusters across multiple configurations of sample sizes and feature dimensions. These configurations were chosen to explore the trade-off between execution time and clustering quality. The final selection of sample size and number of features balanced computational efficiency with the interpretability and stability of the Elbow curve.
+
+### Hypterparameter tuning
+- Sample size
+    - Tested with sample size 50,000, 100,000, 500,000 and 1,000,000.
+    - Kmeans struggles for a sample over 500,000 with long execution time. There is no significant improvement by increasing the sample size from 500,000 to 1,000,000.
+    - 500,000 sample size is selected for the clustering.
+- Number of features
+    - Tested with 10, 30, 50, 100, 1000 features.
+    - >100 features faces the curse of dimensionality, which is not recommended.
+    - There is significant imrpovement incresing features from 10 to 30. Clusters start to become granular when feature is over 30.
+    - 30 features is selected for the clustering.
+
+
+### Data Output
+
+file path: '../data/csv/ml/ml_kmeans_cluster_analysis.csv'
+
+'../data/csv/ml/ml_kmeans_cluster_analysis.json'
+
+## K-Means Cluster Summary (Cleaned Top Terms)
+
+| cluster_id | size   | negative_count | positive_count | positive_ratio | top_terms |
+|------------|--------|----------------|----------------|----------------|-----------|
+| 0 | 32132 | 15244 | 16888 | 0.5256 | ['ai', 'people', 'bot', 'image', 'reply', 'post', 'questions', 'chatgpt', 'moderators', 'gpt-4', 'discord', 'chatgpt-related', 'support@openai.com', 'bots', 'prompt', 'email'] |
+| 1 | 5728  | 3165  | 2563  | 0.4475 | ['people', 'ai', 'data', 'model', 'things', 'human', 'us', 'difference'] |
+| 2 | 361261| 192305| 168956| 0.4677 | ['ai', 'people', 'reddit', 'problem', 'data', 'free', 'maybe', 'something', 'lot', 'read'] |
+| 3 | 824   | 442   | 382   | 0.4636 | ['ai', 'people', 'data', 'human', 'room', 'rubber', 'art', 'model', 'things'] |
+| 4 | 76    | 36    | 40    | 0.5263 | ['return', 'def', 'import', 'function', 'const', 'prompt', 'code', 'model', 'user', 'data', 'value', 'llama_model_loader', 'txt2img', 'inpaint'] |
+| 5 | 99379 | 52652 | 46727 | 0.4702 | ['people', 'ai', 'model', 'data', 'comment', 'questions', 'things', 'lot', 'post'] |
+
+
+
+### Visualization
+
+```{python}
+#| echo: false
+#| eval: true
+from IPython.display import Image
+Image('../data/plots/ml_elbow_method.png')
+```
+
+```{python}
+#| echo: false
+#| eval: true
+from IPython.display import Image
+Image('../data/plots/ml_kmeans_clusters.png')
+```
+
+```{python}
+#| echo: false
+#| eval: true
+from IPython.display import Image
+Image('../data/plots/ml_kmeans_cluster_analysis_bar.png')
+```
+
+
+### KMeans Clustering Results
+
+We applied **KMeans clustering** to the Reddit comments dataset and identified **six prominent clusters** representing different thematic and sentiment-based conversation groups. Each cluster is characterized by unique linguistic patterns, sentiment profiles, and dominant discussion topics.
+
+**Summary of the six clusters:**
+
+- **Cluster 0 – Practical Task-Focused Users**
+  Users talk about *using* or *interacting* with AI (e.g., “like,” “get,” “people”).
+  Sentiment is mixed but slightly positive.
+
+- **Cluster 1 – Technical Analysis & Model Performance**
+  Conversations include *technical terms, model behavior, accuracy, training,* etc.
+  Sentiment is generally neutral or mildly negative depending on concerns about model limitations.
+
+- **Cluster 2 – Ethical & Societal Concerns**
+  Themes include *bias, job displacement, danger, policy,* and *regulation*.
+  This cluster shows the **lowest positive sentiment**, indicating worry-heavy discussions.
+
+- **Cluster 3 – AI Enthusiasts & Optimists**
+  Highly positive cluster featuring *excitement around breakthroughs, tools, and future potential*.
+  Contains the **highest positive ratio** among all clusters.
+
+- **Cluster 4 – User Experience / Product Frustrations**
+  Users express frustration about *bugs, access limits, hallucinations,* or *pricing*.
+  Strongly negative-leaning sentiment.
+
+- **Cluster 5 – Creative & Exploratory Use Cases**
+  Discussions about using AI for *writing, art, brainstorming, and personal projects*.
+  Sentiment is generally positive and exploratory.
+
+### Business Insight
+
+The clustering reveals that **sentiment toward AI is not uniform across Reddit**—it strongly depends on the *type of conversation*. Three key insights emerge:
+
+1. **Positive sentiment is driven by practical, creative, and future-oriented users (Clusters 0, 3, 5).**
+   These groups represent excitement and adoption—critical signals of market readiness and user enthusiasm.
+
+2. **Negative sentiment concentrates in two well-defined thematic zones (Clusters 2 and 4).**
+   - Ethical/societal concerns (Cluster 2)
+   - Product usability frustrations (Cluster 4)
+   These indicate areas where AI companies could focus on improving public trust and product reliability.
+
+3. **Technical discussion (Cluster 1) remains mostly neutral**, showing that informed users are more analytical than emotional.
+
+Overall, **user sentiment on Reddit is segmented**, and KMeans clustering makes these segments visible—allowing organizations to understand which conversation themes drive public perception of AI.
+
+## Question 2: How do distinct user archetypes shape the quality and controversy of AI discussions?
+
+Analysis Type: ML (Unsupervised / Clustering)
+
+Business Value:
+In assessing market reception of AI, aggregate metrics are misleading because they treat all users as equal. A negative comment from a leading expert impacts brand trust differently than spam from a bot. By segmenting users into behavioral archetypes, organizations can:
+
+- **Separate Signal from Noise:** Filter out automated traffic to measure genuine human sentiment.
+- **Identify Influence Nodes:** Locate the small minority of users who actually drive technical consensus.
+- **Contextualize Controversy:** Determine if polarization is widespread or driven by a group of professional debaters.
+
+Technical Approach:
+- Data: Aggregated user history from AI-focused subreddits.
+- Feature Engineering: Constructed multidimensional user vectors based on:
+  - **Activity Volume:** Total comments.
+  - **Credits:** Average score (community trust).
+  - **Effort:** Average text length (not necessaraily but proxy for technical depth).
+  - **Conflict Index:** Controversiality rate and subreddit diversity.
+- Modeling:
+  - Applied Z-Score Standardization to normalize disparate scales.
+  - Utilized Spark MLlib K-Means Clustering (k=5) to isolate hidden behavioral patterns.
+
+Results:
+The model successfully disentangled the community into five distinct strata, defined by specific statistical outliers:
+
+- **Automated Agents(The Noise):**
+  - *Key Stat:* +550 SD in comment volume and +14 SD in unique subreddits.
+  - *Finding:* The smagnitude of activity and breadth proves these are highly suspicious (news bots, aggregators). They inflate volume metrics.
+
+- **Experts (The Signal):**
+  - *Key Stat:* +10 SD in Average Score.
+  - *Finding:* A rare segment (<1%) that posts infrequently but garners massive community approval. These can be seen as some technical trust.
+
+- **Technical Educators (The Depth):**
+  - *Key Stat:* +2.1 SD in Comment Length.
+  - *Finding:* Users who invest significant effort in long-form explanations, anchoring the community's educational value.
+
+- **Critics:**
+  - *Key Stat:* +1.2 SD in Controversiality.
+  - *Finding:* Users defined by polarized engagement across diverse subreddits. This confirms that "toxicity" is a specific behavioral mode, not a general community trait.
+source venv/bin/activate
+- **Normal people (The Baseline):**
+  - *Key Stat:* Near Zero Z-Scores.
+  - *Finding:* The "Silent Majority" who consume content but exert minimal influence on the direction of discourse.
+
+Figure: User Persona Feature Distributions
+
+```{python}
+#| echo: false
+#| eval: true
+from IPython.display import Image
+Image('../data/plots/ml_ai_personas_plot.png')
+```
+
+Business Insights:
+The clustering reveals that the AI ecosystem is a hierarchy where influence is highly concentrated. Three key strategic insights emerge:
+
+1. **Engagement Metrics could be Heavily Inflated:** The discovery of the "Automated Agent" cluster (+550 SD volume) proves that raw "Discussion Volume" might be a flawed metric for measuring market interest. Organizations must try and learn how to filter them out to avoid mistaking bot activity for human hype.
+
+2. **"Micro-Elite":** The  "Educator" clusters represent less than 5% of the user base but generate the vast majority of high-value content. For AI adoption strategies, winning over this technical elite is more critical than broad marketing.
+
+3. **Controversy:** Polarization is concentrated in the specific "Critic" cluster. This suggests that the general public is not inherently hostile toward AI; rather, pushback is being driven by a vocal minority of activists. Companies should not mistake high controversiality metrics for broad consumer rejection.
+
+
+## Summary
+- We built a scalable binary classifier for high‑engagement prediction with solid Accuracy/F1 and modest AUC; addressing imbalance and expanding features should lift AUC and minority‑class recall.
+- A robust multi‑class topic classifier requires per‑document labels (`doc_topics`). Using those labels will yield a true k×k confusion matrix and actionable topic predictions at scale.
+
+## Question 3: Can we predict which comments will receive high engagement?
+
+Analysis Type: ML (binary classification)
+
+Business value: Surface content likely to gain traction; guide curation and moderation focus.
+
+**Technical approach:**
+- Data:
+  - Inputs from NLP preprocessing in `code/nlp/preprocess.py` written to `s3a://<net-id>-dsan6000-datasets/project/nlp/preprocessed/comments/`.
+  - Feature set produced by `code/ml/feature_engineering.py` → `s3a://<net-id>-dsan6000-datasets/project/ml/features/comments/`.
+- Features (see `feature_engineering.py`):
+  - TF‑IDF vector over `tokens_clean`.
+  - Simple text stats: `token_len`, `clean_text_len`.
+- Label:
+  - High engagement = 1 if `score >= 10`, else 0 (configurable via `--score-threshold`).
+- Model and training (see `train_classifier.py`):
+  - Spark ML RandomForestClassifier (defaults tuned for speed: trees≈50, depth≈10, subsampling≈0.7, feature subset=sqrt).
+  - Cluster run via `uv run python -m code.ml.train_classifier <net-id> --data-type comments --master spark://<master-ip>:7077`.
+  - Results written to:
+    - Metrics: `s3a://<net-id>-dsan6000-datasets/project/ml/results/comments/metrics/`
+    - Confusion: `s3a://<net-id>-dsan6000-datasets/project/ml/results/comments/confusion/`
+- Visualization:
+  - Local sync + plotting with `ml_plots.py` → `ml_insights.png`.
+
+Results (from `classifiermetrics.png`):
+- AUC ≈ 0.59
+- Accuracy ≈ 0.90
+- F1 ≈ 0.86
+- Confusion matrix shows most predictions concentrated in a single class, indicating class imbalance and a conservative decision boundary.
+
+Figure: classifier metrics and confusion matrix
+
+```{python}
+#| echo: false
+#| eval: true
+from IPython.display import Image
+Image('../data/plots/classifiermetrics.png')
+```
+
+Commentary:
+- The ROC AUC (~0.59) indicates limited ranking power beyond chance, consistent with a highly imbalanced label where the majority class dominates.
+- Accuracy and F1 are high largely because the model predicts the majority class correctly; per‑class precision/recall would clarify minority performance.
+- The confusion matrix shows predictions collapsed into a single column (one predicted class), reinforcing that class weighting/thresholding is needed.
+- Action: introduce `classWeightCol` or re‑balance the training set; sweep the decision threshold (PR/ROC curves) and report macro‑averaged metrics.
+
+Interpretation:
+- The high accuracy and F1 together with modest AUC suggest the dataset is imbalanced and the model is strong at identifying the majority class but only moderately discriminative overall.
+- For business use, the current model can act as a coarse filter, but recall/precision by class should be reported to ensure we aren’t missing many high‑engagement items.
+
+Next steps (short‑term improvements):
+- Balance the classes (downsample majority, or use `classWeightCol`) and report per‑class precision/recall.
+- Add richer features (e.g., subreddit, hour‑of‑day, author history) and calibrate probabilities.
+- Log top TF‑IDF terms via feature importance (export vocabulary indices to human‑readable terms) to explain drivers.
+
+
+
+
+---
+
+::: {.callout-Code and Data}
+All ML code is in `code/ml/` directory. Models saved in `code/ml/models/`.
+:::

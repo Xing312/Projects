@@ -1,0 +1,50 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment
+.env
+*.local
+
+# Node
+node_modules/
+
+# Large data files
+*.parquet
+*.csv.gz
+data/csv/
+data/plots/
+
+# Model weights and large binaries
+*.pt
+*.pth
+*.onnx
+*.h5
+*.pb
+
+# Video files
+*.mp4
+*.mov
+*.avi
+
+# Spark distribution (JARs, binaries)
+spark-cluster/spark/
+
+# Java archives
+*.jar
+
+# Credentials / secrets
+*.pem
+*.key

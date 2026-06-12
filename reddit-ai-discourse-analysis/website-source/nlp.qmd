@@ -1,0 +1,175 @@
+---
+title: "Natural Language Processing"
+subtitle: "Sentiment Analysis and Topic Modeling"
+---
+
+
+## Overview
+
+This page presents NLP analysis addressing [3-4] NLP business questions through sentiment analysis, topic modeling, and text mining.
+
+## Business Question 1:
+
+**Question:** What are top words and terms appeared in the top AI subreddits posts 2023-2024?
+
+### Findings
+
+```{python}
+#| echo: false
+#| eval: true
+# Example: Display plot
+from IPython.display import Image
+Image('../data/plots/nlp_submissions_wordcloud.png')
+```
+
+```{python}
+#| echo: false
+#| eval: true
+# Example: Display plot
+from IPython.display import Image
+Image('../data/plots/nlp_submissions_top_subreddits_terms.png')
+```
+
+**Key Insights:**
+
+- The most prominent insight is the dominance of generative AI models, specifically ChatGPT, as the central topic of discussion in AI-related subreddits during 2023-2024. This is evident from the high-ranking terms like 'ai', 'chatgpt', 'model', and 'data' in the bar chart and their large size in the word cloud.
+
+- The top terms used in the most popular AI posts suggests strong focus on the practical application and creation of content using these tools, indicated by the frequency of terms such as 'images', 'create', 'code', 'text', 'video', 'prompt', 'work', and 'help' in both plots, signaling user engagement in development, troubleshooting, and content generation.
+
+## Business Question 2:
+
+**Question:** What is overall sentiment among reddits comments on AI topics
+
+### Findings
+
+```{python}
+#| echo: false
+#| eval: true
+from IPython.display import Image
+Image('../data/plots/nlp_sentiment_distributions.png')
+```
+
+**Key Insights:**
+
+- AI-related Reddit comments tend to fall cleanly into either positive or negative reactions rather than being neutral.
+- The positive group has a tall, narrow peak near +0.55 to +0.6. People who feel positively about AI tend to express sentiment in a more consistent, homogeneous way.
+- The negative distribution peaks sharply around –0.5 to –0.55, meaning most negative comments are moderately negative rather than extremely negative. Users typically express criticism or concern without intense hostility.
+- Both tails (near –1 or +1) are thin. Most users are not extremely hostile or extremely enthusiastic.
+
+## Business Question 3:
+
+**Question:** How do user sentiment patterns differ across major AI-related subreddits, and what do these differences reveal about where public enthusiasm, skepticism, and concern are concentrated within the AI ecosystem?
+
+### Findings
+
+```{python}
+#| echo: false
+#| eval: true
+from IPython.display import Image
+Image('../data/plots/nlp_sentiment_distribution_subreddits.png')
+```
+
+**Key Insights:**
+
+- Consumer-facing AI tools (e.g., ChatGPT, CharacterAI) produce high positivity because users directly experience benefits.
+- Frontier AI, AGI, and safety-related communities produce high negativity due to deep concerns about societal impact.
+- Self-driving car technologies remain viewed skeptically, reflecting public fear about safety.
+- Corporate/technology comparison forums (aiwars) show mixed, debate-driven sentiment.
+
+## Business Question 4:
+
+**Question:** Which subreddits in our AI-related corpus exhibit the most positive vs. most negative average sentiment?
+
+## Business Question 5:
+
+**Question:** How does average sentiment evolve over time for the most active subreddits?
+
+### Findings
+
+```{python}
+#| echo: false
+#| eval: true
+# Example: Display plot
+from IPython.display import Image
+Image('../data/plots/nlp_sentiment_insights.png')
+```
+
+**Key Insights:**
+
+- Most positive average sentiment (examples from Top 10):
+    - AIDiscussion (~0.10), AIEducation (~0.09)
+    - Robots, OpenSourceAI, aiamedev, AI_NewsAndTrends, AI_Agents, aipromptprogramming, ImageGenerators, ChatGPTPromptGenius (≈0.02–0.04)
+- Most negative average sentiment (examples from Bottom 10; magnitudes are small and near zero):
+    - LLM (≈−0.02), followed by AI_News, HumansAndAI, Prompt, Futurology, SelfDrivingCars, aiwars, technology, CharacterAI, reinforcementlearning (slightly negative, all close to 0)
+- Monthly trends (Top 5 by volume in the right panel):
+    - ChatGPTCoding shows the highest positive sentiment overall with noticeable month‑to‑month swings.
+    - ChatGPT and ChatGPTPromptGenius are modestly positive with gentle variability; both recover after mid‑period dips.
+    - CharacterAI remains relatively stable and low‑positive across months.
+    - LangChain trends upward toward the end of the window, remaining mildly positive.
+
+**Caveats:**
+
+- Differences are small in absolute value (≈±0.02–0.10), so interpret relative rankings more than raw magnitudes.
+- Lexicon sentiment can under/over-weight domain jargon; consider a supervised model for higher‑fidelity scoring.
+
+## Business Question 6:
+
+**Question:** Which AI discussion topics exhibit the highest sentiment polarization?
+
+### Findings
+
+```{python}
+#| echo: false
+#| eval: true
+# Example: Display plot
+from IPython.display import Image
+Image('../data/plots/polarization.png')
+```
+
+**Key Insights:**
+
+- Topics mixing AI with geopolitics (Topic 4) create the highest polarization
+- Discussions about companies (OpenAI, Microsoft) also generate strong emotional divergence
+- Technical topics (formatting, model information) are low-variance and emotionally stable
+- Redditors agree when talking about tech, but disagree strongly when AI intersects with politics, ethics, or company actions
+
+## Business Question 7:
+
+**Question:** How is comment length related to sentiment in AI discussions?
+
+### Findings
+
+```{python}
+#| echo: false
+#| eval: true
+# Example: Display plot
+from IPython.display import Image
+Image('../data/plots/length_sentiment_boxplot.png')
+```
+
+**Key Insights:**
+
+- Short comments (1–10 tokens) have: Widest sentiment spread with many extreme positive/negative outliers (Interpretation: “hot takes”, sarcasm, quick reactions)
+- Medium-length (30–120 tokens): Narrower distribution, clustered near zero (neutral explanations or balanced opinions)
+- Very long comments (120+): Slightly more positive median and low variance (thoughtful, constructive discussion)
+- Summary: The shorter the comment, the more emotional it tends to be. Longer comments are consistently more neutral. Emotional volatility in AI-related communities primarily comes from quick, short remarks, not long-form explanations
+
+## Summary
+
+### Answers to NLP Business Questions
+
+1. **[Insight 1]**:
+
+Positive sentiment peaks in consumer-facing AI tools (ChatGPT, CharacterAI), while AGI and high-risk domains show more negativity. Users respond favorably when AI provides clear personal value and critically when impacts are uncertain or high-stakes.
+
+2. **[Insight 2]**:
+
+Sentiment trends vary by community: highly active subreddits like ChatGPTCoding show strong positive sentiment with noticeable month-to-month swings, while others like CharacterAI remain low-positive and stable. Some communities, such as LangChain, show a gradual upward trend over time. This indicates that user sentiment is dynamic and influenced by ongoing events, updates, and engagement within each subreddit, not just by static perceptions.
+
+3. **[Insight 3]**:
+
+Short comments carry extreme sentiment, while longer comments are steadier and slightly positive. Meaningful insights come from longer posts; short ones mostly reflect quick, emotional reactions.
+
+::: {.callout-Code and Data}
+All NLP code is in `code/nlp/` directory.
+:::

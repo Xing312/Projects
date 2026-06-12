@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+working_file*.py
+quarto-1.8.26-linux-amd64.deb
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Testing and linting caches
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# AWS
+.aws/
+awscliv2.zip
+aws/
+
+# Spark cluster setup files
+*.pem
+spark-cluster-key.pem
+setup-spark-cluster-original.sh
+setup-spark-cluster-lab9-version.sh
+
+# Temporary and output files
+*.log
+*.parquet
+output/
+logs/
+tmp/
+working-files/
+spark-3.4.4-bin-hadoop3.tgz
+spark/
+
+# Data
+data/*
+
+# Scratchpad
+.scratchpad/

@@ -1,0 +1,231 @@
+---
+title: "Exploratory Data Analysis"
+subtitle: "Statistical Analysis and Temporal Patterns"
+---
+
+
+## Overview
+
+This page presents exploratory data analysis of our Reddit dataset, addressing 3 EDA business questions through statistical analysis, temporal patterns, and visualizations.
+
+## Data Overview
+
+### Dataset Summary
+
+summary of comments data
+```{python}
+#| echo: false
+#| eval: true
+# Example: Load and display dataset summary
+import pandas as pd
+from tabulate import tabulate
+
+# Load summary statistics
+df_summary_comments = pd.read_csv('../data/csv/eda/eda_comments_summary.csv')
+print(tabulate(df_summary_comments, headers='keys', tablefmt='pretty', showindex=False))
+```
+
+summary of submissions data
+```{python}
+#| echo: false
+#| eval: true
+# Example: Load and display dataset summary
+import pandas as pd
+from tabulate import tabulate
+
+# Load summary statistics
+df_summary_submissions = pd.read_csv('../data/csv/eda/eda_submissions_summary.csv')
+#print(df_summary_submissions.to_markdown(index=False))
+print(tabulate(df_summary_submissions, headers='keys', tablefmt='pretty', showindex=False))
+```
+
+**Key Statistics:**
+
+- Total Comments: 10,850,959
+- Total Submissions: 840,628
+- Date Range: 06-01-2023 to 07-31-2024
+- Number of Subreddits: 62
+
+## Business Question 1:
+
+**Question:** How Do Engagement Metrics Vary Among the Top 15 Most-Commented AI-Focused Subreddits?
+
+### Analysis Approach
+
+* Aggregate number of comments by subreddit using groupBy operations.
+* Sort the subreddits by count of comments from highest to lowest using orderBy operations.
+* Calculate other engagement metrics (average controversiality, average score, average comments per hour) by subreddits.
+* Create visualization showing top 15 most engaged subreddits and their engagement scores.
+* Expected outcome: Understand engagement metrics for top discussed subreddits.
+
+### Findings
+
+```{python}
+#| echo: false
+#| eval: true
+# Example: Display plot
+from IPython.display import Image
+Image('../data/plots/subreddits_engagement_metrics.png')
+```
+
+**Key Insights:**
+
+- The graph shows that the top 15 most-commented AI-related subreddits include r/technology, r/CharacterAI, r/ChatGPT, r/Futurology, r/StableDiffusion, r/LocalLLaMA, r/OpenAI, r/programming, r/aiwars, r/datascience, r/MachineLearning, r/artificial, r/learnmachinelearning, r/SelfDrivingCars, and r/robotics.
+- r/CharacterAI surprisingly ranks second in comments, ahead of r/ChatGPT. Mean scores generally follow subreddit ranking, except r/programming, which has an exceptionally high score, indicating more positive engagement.
+- Overall, mean controversiality is low (<0.1), with r/technology showing the highest, suggesting slightly more debate in its discussions.
+
+## Business Question 2:
+
+**Question:** what are the key factors that influence the popularity of AI-related Reddit posts?
+
+### Analysis Approach
+
+* Use Reddit submission data filtered by AI-related subreddits.
+* Analyze the overall score distribution to understand how many posts achieve high or low engagement.
+* Compute and compare text length (title + selftext) between high-score and low-score posts to determine whether verbosity impacts popularity.
+* Examine the relationship between comment count and post score to measure how community interaction correlates with post success.
+* Compare engagement metrics between posts that include external URLs and those that are purely text-based.
+
+### Findings
+
+```{python}
+#| echo: false
+#| eval: true
+# Example: Display plot
+from IPython.display import Image
+Image('../data/plots/score_distribution_log.png')
+```
+**Key Insights:**
+
+- The plot is highly right skewed
+- This indicates that a very small number of posts receive extremely high engagement, whereas the majority of posts gain little attention.
+
+```{python}
+#| echo: false
+#| eval: false
+# Example: Display plot
+from IPython.display import Image
+Image('../data/plots/text_length_density.png')
+```
+
+**Key Insights:**
+- The distribution of high and low score posts almost completely overlap.
+- This indicates that text length is not a major factor that affects the popularity of posts.
+
+```{python}
+#| echo: false
+#| eval: true
+# Example: Display plot
+from IPython.display import Image
+Image('../data/plots/avg_score_by_url.png')
+```
+
+**Key Insights:**
+- Posts containing URLs have, on average, twice the score of posts without links.
+- This indicates that including external resources or references may increase score.
+
+```{python}
+#| echo: false
+#| eval: true
+# Example: Display plot
+from IPython.display import Image
+Image('../data/plots/comment_vs_score.png')
+```
+
+**Key Insights:**
+* The correlation between comment count and score is approximately 0.7.
+* From the plot, posts with more comments tend to achieve higher scores, indicating a strong positive relationship.
+Summary
+* Among all examined features, URL presence and comment number show the strongest relationship with post popularity.
+* In contrast, text length does not significantly affect post scores.
+* These findings suggest that interactive and resource-rich posts are more likely to succeed within AI-related Reddit communities.
+* Implications for NLP and ML stages: Future models could incorporate features like link presence, comment activity, and engagement dynamics to predict post popularity or classify content effectiveness more accurately.
+* Despite expectations: longer posts do not correlate with higher engagement. This suggests that content quality or topic relevance may outweigh length as a predictor of popularity.
+
+## Business Question 3:
+
+**Question:** How does timing affect engagement&Score of AI-related posts?
+
+### Analysis Approach
+
+* Convert created_utc (Unix epoch) to timestamp in UTC; extract hour of day, day of week (1=Sun … 7=Sat), and month with Spark.
+* Aggregate across all selected AI subreddits by each time bucket using groupBy.
+* Compute engagement metrics per bucket: average score, average num_comments, and post_count for context.
+* Visualize hour x day heatmaps and monthly trend lines.
+* Compare engagement metrics between posts that include external URLs and those that are purely text-based.
+
+### Findings
+
+```{python}
+#| echo: false
+#| eval: true
+# Example: Display plot
+from IPython.display import Image
+Image('../data/plots/eda_post_avg_comments_heatmap.png')
+```
+
+```{python}
+#| echo: false
+#| eval: true
+# Example: Display plot
+from IPython.display import Image
+Image('../data/plots/eda_post_timing_heatmap.png')
+```
+
+**Key Insights:**
+
+- Peak windows cluster around Tue–Fri, roughly 10:00–14:00 UTC, off-hours (00:00–06:00 UTC) are weaker.
+- Weekends are mixed, Saturday has some mid-day strength, in almost all week, time window between 10:00–14:00 UTC showed both strong scores and num_comments.
+- Early morning UTC hours show consistently lower discussion.
+- Pattern alignment with score suggests timing, not just topic, affects engagement.
+
+```{python}
+#| echo: false
+#| eval: true
+# Example: Display plot
+from IPython.display import Image
+Image('../data/plots/eda_avg_comments_monthly.png')
+```
+
+```{python}
+#| echo: false
+#| eval: true
+# Example: Display plot
+from IPython.display import Image
+Image('../data/plots/eda_post_timing_monthly.png')
+```
+
+**Key Insights:**
+
+- Both score and comment counts are low in around Aug–Sep 2023, then a steady rise from Nov 2023 to a peak around May 2024.
+- Interpretation: growing attention to AI topics into 2024, need to check ensure the trend isn’t driven by a few viral posts.
+- Indicates discussion volume broadly tracks the score trend, supporting a true engagement lift.
+Summary
+- Best posting windows: Tue–Fri, 11:00–14:00 UTC.
+- Both score and comment activity peak in the same weekday mid-day UTC band, reinforcing the timing effect.
+
+## Summary
+
+### Overall Insights
+
+1. **[Insight 1]**:
+Top AI subreddits by comments are r/technology, r/CharacterAI, and r/ChatGPT, with r/CharacterAI surprisingly second. Engagement is generally positive, especially in r/programming, and overall controversiality is low, slightly higher in r/technology.
+
+2. **[Insight 2]**:
+The popularity of AI-related Reddit posts is strongly influenced by URL presence and comment count, while text length has little effect. Highly interactive, resource-rich posts tend to gain more engagement, suggesting that content quality and relevance matter more than length.
+
+3. **[Insight 3]**:
+Engagement and scores for AI-related Reddit posts are highest Tue–Fri, 11:00–14:00 UTC, with lowest activity early mornings (00:00–06:00 UTC). Weekends show mixed activity, Saturday midday is moderately strong. Overall, timing significantly affects post performance, with discussion volume closely tracking scores.
+
+### Key Takeaways
+
+- Subreddit Engagement Varies: r/technology, r/CharacterAI, and r/ChatGPT lead in comments, with r/programming showing exceptionally positive engagement. Overall controversiality is low, slightly higher in r/technology.
+- Post Features Drive Popularity: Inclusion of URLs and higher comment counts strongly predict post popularity, while text length has little impact. Interactive, resource-rich content performs best.
+- Timing Matters: Posts gain the most engagement Tue–Fri, 11:00–14:00 UTC, with lowest activity early mornings (00:00–06:00 UTC). Timing significantly influences both scores and comment volume.
+
+---
+
+::: {.callout-Code and Data}
+## Code and Data
+All EDA code is available in `code/eda/` directory. Results are saved in `data/csv/` and visualizations in `data/plots/`.
+:::
