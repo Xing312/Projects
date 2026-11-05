@@ -1,6 +1,6 @@
 # Portfolio — ML & Data Engineering Projects
 
-Three graduate-level group projects spanning big data analytics, computer vision, and applied generative AI.
+Five graduate-level projects spanning big data analytics, computer vision, reinforcement learning, and applied generative AI.
 
 ---
 
@@ -30,6 +30,24 @@ Multi-agent study system that turns a learner's own notes into adaptive practice
 
 - **Stack:** FastAPI, TypeScript (Obsidian plugin), OpenAI / Anthropic / Groq APIs, Pytest
 - **Highlights:** Agent pipeline builds a concept dependency graph, generates problems top-down by prerequisite depth, grades answers per-concept (not scalar), and tracks Elo-style mastery to promote mastered concepts to integration problems
+
+---
+
+### [Santorini Reinforcement Learning](./santorini-reinforcement-learning/)
+
+Self-play reinforcement learning for Santorini, comparing CNN and residual policy-value networks with Monte Carlo Tree Search.
+
+- **Stack:** PyTorch, NumPy, pandas, Matplotlib, Seaborn, Jupyter
+- **Highlights:** Custom 5×5 game environment; neural-network-guided MCTS; 120-iteration training configuration; checkpoint evaluation against random, greedy, and lower-budget MCTS opponents
+
+---
+
+### [Semantic Image Synthesis](./semantic-image-synthesis/)
+
+Two-stage image synthesis that converts an uploaded scene into a semantic map, then generates a realistic-style image with Pix2Pix.
+
+- **Stack:** PyTorch, torchvision, Hugging Face Transformers, Mask2Former, Pix2Pix, Streamlit
+- **Highlights:** 19-class Cityscapes segmentation → 256×256 image generation; side-by-side interactive demo; notebook for training and qualitative evaluation
 
 ---
 

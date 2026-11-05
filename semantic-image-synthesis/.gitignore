@@ -1,0 +1,2 @@
+# Training checkpoints (including compound extensions)
+*.pth.tar*
